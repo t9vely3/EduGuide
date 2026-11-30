@@ -546,7 +546,7 @@ h1{font-size:clamp(34px,4.05vw,57px);line-height:1.24;letter-spacing:-.055em;fon
 </style><style>[data-th=interior] .cart .sofa{animation-delay:.35s}[data-th=interior] .cart .tbl{animation-delay:.6s}@media(prefers-reduced-motion:reduce){[data-th=video] .phd{transform:translateX(36px)}}</style><style id="premium-art-layout">
 .motion-frame{padding:0;border:0;box-shadow:none;background:transparent;overflow:visible}.motion-heading{display:none}.motion-frame .premium-art{display:block;width:100%;height:auto;max-width:none;border-radius:14px;overflow:hidden}.motion-caption{border:0;padding:12px 2px 0;font-size:10px}.intro-layout .art{min-width:0}
 @media(max-width:600px){.motion-frame{padding:0}.motion-caption{font-size:9px;gap:8px}.motion-frame .premium-art{border-radius:10px}}
-</style></head>
+</style><link rel="stylesheet" href="aix-motion.css?v=20261130"><script src="aix-motion.js?v=20261130"></script></head>
 <body>
 <div id="app"></div>
 
@@ -962,201 +962,8 @@ const DECO = {
  startup:`<i class="sun"></i>`
 };
 const MOTION_LABELS = {"ai": "AI / CONNECTED THINKING", "web": "UIUX / DESIGN IN MOTION", "video": "VIDEO / THE EDITING PROCESS", "cg": "CG / FORM & LIGHT", "edit": "GRAPHIC / COMPOSITION", "interior": "INTERIOR / SPACE STUDY", "webtoon": "DRAWING / LINE TO STORY", "oa": "OFFICE / DATA & STRUCTURE", "startup": "STARTUP / IDEA TO ACTION", "all": "INTEREST / FIND YOUR DIRECTION"};
-/* AIX motion studies. Self-contained vector artwork and deterministic animation. */
-const MP = {
- ai:['#101625','#dce5f8','#90a8d7'],web:['#eeeee8','#30362f','#7b8870'],video:['#151a1d','#e8e9e2','#a4bcb7'],cg:['#181c27','#dfe6f8','#a5b9de'],edit:['#eee9df','#292b23','#63724c'],interior:['#e9e5db','#41463a','#8b9878'],webtoon:['#eee9ed','#514657','#a28ba6'],oa:['#eaf0ef','#2d5148','#6d998a'],startup:['#f3e6d2','#5d4532','#c89d61']
-};
-const mRect=(x,y,w,h,fill,rx=0,extra='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" ${extra}/>`;
-const mText=(x,y,text,size=12,fill='#59635d',extra='')=>`<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" ${extra}>${String(text).replace(/&/g,"&amp;").replace(/</g,"&lt;")}</text>`;
-const mLine=(x1,y1,x2,y2,stroke='#bdc4b7',extra='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" ${extra}/>`;
-const mPath=(d,fill='none',stroke='#71806c',extra='')=>`<path d="${d}" fill="${fill}" stroke="${stroke}" ${extra}/>`;
-function motionShell(id,inside,defs=''){
- const [bg,ink,accent]=MP[id];
- return `<svg class="premium-art" data-motion-kind="${id}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560" role="img" aria-label="${({ai:'AI 워크플로 신호 모션',web:'프로토타입 화면 설계 모션',video:'영상 편집과 장면 전환 모션',cg:'재질과 조명이 적용된 3D 오브젝트 회전',edit:'편집디자인 포스터 레이아웃 모션',interior:'공간 설계에서 재질과 조명으로 이어지는 모션',webtoon:'웹툰 스케치와 선화, 색이 완성되는 모션',oa:'함수 계산과 차트 생성 모션',startup:'아이디어와 브랜딩, 실행을 연결하는 모션'})[id]}" style="font-family:Pretendard,'Noto Sans CJK KR',sans-serif;font-weight:400">
- <defs><filter id="mp-${id}-shadow" x="-40%" y="-40%" width="180%" height="200%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#111a20" flood-opacity=".12"/></filter>${defs}</defs>
- ${mRect(0,0,720,560,bg,18)}${inside}</svg>`;
-}
-function cgMesh(time){
- const rings=72,sides=14,points=[];
- // A tubular trefoil study, with continuous normals and perspective shading.
- const center=u=>{const rr=107+32*Math.cos(3*u);return [rr*Math.cos(2*u),rr*Math.sin(2*u),38*Math.sin(3*u)];};
- const unit=v=>{const n=Math.hypot(...v);return v.map(x=>x/n)};
- const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
- const a=time*.19+.55,b=.63+Math.sin(time*.13)*.1;
- const rot=([x,y,z])=>{let X=x*Math.cos(a)-z*Math.sin(a),Z=x*Math.sin(a)+z*Math.cos(a);return [X,y*Math.cos(b)-Z*Math.sin(b),y*Math.sin(b)+Z*Math.cos(b)]};
- for(let i=0;i<rings;i++){const u=i/rings*Math.PI*2,c=center(u),p=center(u+.002),tan=unit(p.map((v,k)=>v-c[k])),n=unit(cross(tan,[0,0,1])),bn=unit(cross(tan,n));for(let j=0;j<sides;j++){const v=j/sides*Math.PI*2,normal=n.map((x,k)=>x*Math.cos(v)+bn[k]*Math.sin(v));const q=rot(c.map((x,k)=>x+normal[k]*30)),rn=rot(normal);const sc=680/(680-q[2]);points.push({x:360+q[0]*1.16*sc,y:263+q[1]*1.16*sc,z:q[2],n:rn});}}
- const faces=[];
- for(let i=0;i<rings;i++)for(let j=0;j<sides;j++){let ids=[i*sides+j,((i+1)%rings)*sides+j,((i+1)%rings)*sides+(j+1)%sides,i*sides+(j+1)%sides];const ps=ids.map(k=>points[k]),n=unit(ps.reduce((acc,p)=>acc.map((x,k)=>x+p.n[k]),[0,0,0])),z=ps.reduce((v,p)=>v+p.z,0)/4;
- const light=Math.max(0,n[0]*-.3+n[1]*-.55+n[2]*.78),spec=Math.pow(Math.max(0,n[0]*-.14+n[1]*-.22+n[2]*.96),18);const lum=Math.min(94,27+light*48+spec*25);const hue=214+Math.max(0,-n[0])*18;faces.push({z,html:`<polygon points="${ps.map(p=>p.x.toFixed(2)+','+p.y.toFixed(2)).join(' ')}" fill="hsl(${hue.toFixed(0)} 22% ${lum.toFixed(1)}%)" stroke="hsl(${hue.toFixed(0)} 22% ${lum.toFixed(1)}%)" stroke-width=".55"/>`});}
- return faces.sort((a,b)=>a.z-b.z).map(f=>f.html).join('');
-}
-const PREMIUM = {
- ai(){
- const grid=Array.from({length:18},(_,i)=>mLine(35+i*38,70,35+i*38,500,'#7186ab','opacity=".06"')).join('')+Array.from({length:12},(_,i)=>mLine(35,70+i*38,685,70+i*38,'#7186ab','opacity=".06"')).join('');
- const paths=['M196 205 C260 205 252 280 310 280','M196 352 C256 352 255 280 310 280','M410 280 C460 280 454 181 506 181','M410 280 C463 280 457 305 506 305','M410 280 C453 280 469 414 506 414'];
- return motionShell('ai',`${grid}${mText(34,39,'01 / APPLIED INTELLIGENCE',10,'#91a1be','letter-spacing="2"')}${mText(682,39,'WORKFLOW STUDY',9,'#91a1be','text-anchor="end" letter-spacing="1.6"')}
- ${paths.map(d=>mPath(d,'none','#354867','stroke-width="1"')).join('')}<g data-part="signal" stroke-dasharray="14 210" stroke-dashoffset="0">${paths.map(d=>mPath(d,'none','#a5c3f7','stroke-width="2" pathLength="224"')).join('')}</g>
- <g data-part="inputs">${mRect(34,150,162,110,'#1b263b',10,'stroke="#354866"')}${mText(52,177,'INPUT / 01',9,'#8298bc','letter-spacing="1.6"')}${mText(52,205,'질문을 구체적으로',15,'#e0e8f8')}${mLine(52,225,170,225,'#455a79')}${mLine(52,237,141,237,'#364864')}
- ${mRect(34,305,162,96,'#1b263b',10,'stroke="#354866"')}${mText(52,333,'CONTEXT / 02',9,'#8298bc','letter-spacing="1.6"')}${mText(52,361,'자료와 맥락을 함께',14,'#dce6f6')}${mLine(52,381,163,381,'#455a79')}</g>
- <g data-part="core"><path d="M360 200 L430 240 L430 320 L360 360 L290 320 L290 240Z" fill="url(#mp-ai-core)" stroke="#899fc7" stroke-width=".9"/><path d="M360 212 L418 246 L418 314 L360 348 L302 314 L302 246Z" fill="none" stroke="#a2b3d2" stroke-opacity=".22"/><path d="M290 240 L360 280 L430 240 M360 280 V360" fill="none" stroke="#bed1f2" stroke-opacity=".25"/>${mText(360,277,'AI',43,'#edf4ff','text-anchor="middle" font-weight="500" letter-spacing="-3"')}${mText(360,302,'REFINE · CREATE',8,'#a5bcdf','text-anchor="middle" letter-spacing="1.4"')}</g>
- <g data-part="output1">${mRect(506,126,180,108,'#e0e8f3',9)}${mText(524,152,'01  /  SUMMARY',9,'#57708e','letter-spacing="1"')}${mText(524,177,'핵심을 정리하고',15,'#243954')}${mLine(524,196,660,196,'#b1c3d6')}${mLine(524,210,628,210,'#c2cfdf')}</g>
- <g data-part="output2">${mRect(506,253,180,103,'#2a3c57',9,'stroke="#536c8f"')}${mText(524,278,'02  /  CONTENT',9,'#adc0dc','letter-spacing="1"')}${mText(524,304,'새로운 초안을 만들고',14,'#e2eaf6')}${mRect(524,321,24,18,'#748eb5',3)}${mRect(554,321,43,18,'#8ea5c3',3)}${mRect(603,321,63,18,'#acc0d6',3)}</g>
- <g data-part="output3">${mRect(506,376,180,76,'#192638',9,'stroke="#455f7f"')}${mText(524,402,'03  /  AUTOMATION',9,'#97b4ce','letter-spacing=".8"')}${mText(524,428,'반복 업무를 연결하기',14,'#ccdfec')}</g>
- ${mLine(34,493,686,493,'#314159')}${mText(34,523,'명확한 입력에서, 쓸 수 있는 결과로.',13,'#a7b8d0')}${mText(686,523,'PROMPT → PROCESS → OUTPUT',8,'#8096b8','text-anchor="end" letter-spacing=".8"')}`,`<linearGradient id="mp-ai-core" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#637ca7"/><stop offset=".5" stop-color="#304665"/><stop offset="1" stop-color="#182b47"/></linearGradient>`);
- },
- web(){
- const vase=(x,y,scale=1)=>`<g transform="translate(${x} ${y}) scale(${scale})"><ellipse cx="52" cy="120" rx="54" ry="9" fill="#9c8c751a"/><path d="M36 13 Q25 30 27 49 C4 61 8 102 24 116 Q52 131 78 116 C94 101 97 62 75 49 Q77 30 66 13Z" fill="url(#mp-web-vase)"/><ellipse cx="51" cy="13" rx="15" ry="4" fill="#9b8c75"/><ellipse cx="51" cy="13" rx="11" ry="2" fill="#635a4d"/><path d="M31 55 Q21 82 30 107" fill="none" stroke="#f1e5ce" stroke-opacity=".7" stroke-width="3"/></g>`;
- return motionShell('web',`${mText(32,38,'02 / INTERFACE DESIGN',10,'#727b6c','letter-spacing="1.8"')}${mText(686,38,'LAYOUT → PROTOTYPE',9,'#727b6c','text-anchor="end" letter-spacing="1"')}
- <g filter="url(#mp-web-shadow)">${mRect(28,80,460,362,'#fcfbf5',8,'stroke="#c9cfbf"')}${mText(50,111,'morrow.',20,'#353d2d','font-family="Georgia,serif"')}${mText(465,109,'OBJECTS    JOURNAL    ABOUT',7,'#65705b','text-anchor="end" letter-spacing=".8"')}${mLine(48,125,468,125,'#d9decf')}
- ${mRect(48,146,420,190,'#e5dfd2',3)}<g data-part="web-image">${vase(315,168,.95)}${mText(69,185,'THOUGHTFULLY MADE',7,'#73745f','letter-spacing="1.4"')}${mText(69,223,'Objects for',29,'#414934','font-family="Georgia,serif"')}${mText(69,255,'everyday living.',29,'#414934','font-family="Georgia,serif"')}${mText(69,291,'공간에 조용히 스며드는 물건들',10,'#777c68')}</g>
- ${mText(48,361,'A collection of small essentials.',12,'#4a5742')}${mRect(48,379,126,31,'#4d6147',4)}${mText(111,399,'Explore collection ↗',9,'#f8f7ec','text-anchor="middle"')}${mLine(197,384,455,384,'#d3d9c9')}${mLine(197,398,404,398,'#e0e4d9')}</g>
- <g filter="url(#mp-web-shadow)" data-part="prototype">${mRect(492,140,196,351,'#fbfaf3',22,'stroke="#a7b69f" stroke-width="1"')}${mRect(555,151,68,5,'#b6bdb0',3)}${mText(509,184,'morrow.',19,'#3d4e35','font-family="Georgia,serif"')}${mLine(655,174,670,174,'#56684c')}${mLine(655,180,670,180,'#56684c')}${mRect(507,203,166,182,'#e6e0d3',8)}${vase(545,223,.8)}${mText(509,408,'The everyday vase',12,'#3c4d35','font-weight="600"')}${mText(509,426,'A quiet object. A familiar space.',7,'#7f8b75')}${mRect(507,443,166,30,'#4d6147',5)}${mText(590,462,'View collection →',9,'#fcfaf1','text-anchor="middle"')}</g>
- <g data-part="selection"><rect x="44" y="142" width="428" height="198" fill="none" stroke="#859a6c" stroke-width="1.3"/>${[[44,142],[472,142],[44,340],[472,340]].map(([x,y])=>mRect(x-3,y-3,6,6,'#fcfbf5',0,'stroke="#859a6c"')).join('')}${mRect(44,128,95,14,'#859a6c',2)}${mText(50,138,'Hero / Auto layout',7,'#fff')}</g>
- <g data-part="cursor" transform="translate(420 320)"><path d="M0 0 L3 22 L9 15 L17 21 L20 17 L12 12 L22 9Z" fill="#374831" stroke="#fff" stroke-width="1.2"/>${mRect(24,19,76,22,'#536a48',5)}${mText(62,33,'Designer',8,'#fff','text-anchor="middle"')}</g>
- ${mText(34,520,'화면의 구조를 잡고, 사용 경험으로 연결합니다.',12,'#6d7c60')}`,`<linearGradient id="mp-web-vase"><stop stop-color="#b7a88e"/><stop offset=".35" stop-color="#ded2ba"/><stop offset=".65" stop-color="#c7b99c"/><stop offset="1" stop-color="#a7987e"/></linearGradient>`);
- },
- video(){
- let ticks='';for(let i=0;i<25;i++)ticks+=mLine(76+i*24,350,76+i*24,350+(i%4?5:10),'#83938c','stroke-width=".7" opacity=".6"');
- const wave=Array.from({length:114},(_,i)=>{const h=3+Math.abs(Math.sin(i*1.8)*Math.cos(i*.24))*18;return mLine(80+i*5,474-h/2,80+i*5,474+h/2,'#7dada0','stroke-width="2"')}).join('');
- return motionShell('video',`${mText(32,36,'03 / EDITING & MOTION',10,'#9cadad','letter-spacing="1.6"')}${mText(686,36,'SEQUENCE / 00:12',9,'#9cadad','text-anchor="end" letter-spacing="1"')}
- ${mRect(34,65,652,263,'#080e12',8)}<g clip-path="url(#mp-video-mask)"><g data-part="shot1"><rect x="34" y="65" width="652" height="263" fill="url(#mp-video-sky)"/><circle cx="544" cy="144" r="34" fill="#e3c7a1"/><path d="M34 243 L159 108 L288 242 L371 161 L550 259 L686 207 V328H34Z" fill="#607d7e"/><path d="M34 277L168 199L314 281L461 226L686 282V328H34Z" fill="#3f6266"/><path d="M34 294 Q210 269 350 291 T686 286V328H34Z" fill="#1e434c"/></g>
- <g data-part="shot2" opacity="0"><rect x="34" y="65" width="652" height="263" fill="#b4c5bf"/><path d="M34 214 Q210 197 350 216T686 208V328H34Z" fill="#537c7c"/><path d="M34 247 Q210 223 350 249T686 238" stroke="#a6c4bd" fill="none" stroke-width="2"/><path d="M80 280Q230 257 410 281T686 275" stroke="#82a8a3" fill="none"/><path d="M480 328L535 119L590 328Z" fill="#203b41"/><path d="M535 119L558 328H590Z" fill="#354f50"/><circle cx="180" cy="125" r="24" fill="#e2ceac"/></g>
- <g data-part="shot3" opacity="0"><rect x="34" y="65" width="652" height="263" fill="#aab9ad"/><path d="M34 278L212 144L266 188L342 115L511 269L686 226V328H34Z" fill="#597a6b"/><path d="M34 301L201 226L319 291L481 209L686 295V328H34Z" fill="#304f45"/><path d="M335 328L392 232L421 240L378 328Z" fill="#b3b498"/></g>
- <g data-part="video-title">${mText(73,178,'A MOMENT',35,'#f5f1e6','font-weight="500" letter-spacing="4"')}${mText(74,218,'in motion.',40,'#f5f1e6','font-family="Georgia,serif" font-style="italic"')}${mLine(76,238,206,238,'#e3e6d4','stroke-width="1"')}</g></g>
- ${mText(52,89,'PREVIEW / DESIGN STUDY',8,'#f1efe5','letter-spacing="1.3"')}${mText(669,309,'00:00:00:00',10,'#e6e9dd','text-anchor="end" data-part="timecode" font-family="monospace"')}
- ${ticks}${[0,4,8,12].map((n,i)=>mText(76+i*192,378,'00:'+String(n).padStart(2,'0'),8,'#8ca3a0','text-anchor="middle" font-family="monospace"')).join('')}
- ${mText(34,411,'V2',9,'#89a09b')}${mText(34,446,'V1',9,'#89a09b')}${mText(34,478,'A1',9,'#89a09b')}
- ${mRect(101,394,181,25,'#b4a38a',4)}${mText(113,410,'TITLE / A moment in motion',8,'#26332f')}${mRect(353,394,133,25,'#9facc0',4)}${mText(365,410,'COLOR / Fine grain',8,'#26303e')}
- ${[[76,188,'01 / Mountain','#7f9c91'],[268,188,'02 / Coast','#658e86'],[460,192,'03 / Valley','#8a9d80']].map(([x,w,t,c])=>mRect(x,429,w,25,c,3)+mText(x+12,445,t,8,'#162c2a')).join('')}
- ${mRect(76,460,576,28,'#1b3633',3)}${wave}<g data-part="playhead" transform="translate(76 0)">${mLine(0,350,0,492,'#e3edd1','stroke-width="1.25"')}<path d="M-5 344H5V352L0 358L-5 352Z" fill="#e3edd1"/></g>
- ${mLine(34,507,686,507,'#33483f')}${mText(34,533,'장면 · 리듬 · 자막 · 색 보정',12,'#a7beb0')}${mText(686,533,'CUT → COMPOSE → FINISH',8,'#8da69b','text-anchor="end" letter-spacing="1"')}`,`<clipPath id="mp-video-mask"><rect x="34" y="65" width="652" height="263" rx="8"/></clipPath><linearGradient id="mp-video-sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a0b9b9"/><stop offset="1" stop-color="#d1c2a6"/></linearGradient>`);
- },
- cg(){
- let floor='';for(let i=-4;i<=4;i++)floor+=mLine(360+i*40,365,360+i*72,490,'#889bc3','opacity=".09" stroke-width=".8"');for(let i=0;i<5;i++)floor+=mLine(92+i*12,390+i*23,628-i*12,390+i*23,'#889bc3','opacity=".09" stroke-width=".8"');
- return motionShell('cg',`${mText(34,38,'04 / FORM, MATERIAL & LIGHT',10,'#9daecd','letter-spacing="1.3"')}${mText(686,38,'OBJECT STUDY / 01',9,'#9daecd','text-anchor="end" letter-spacing="1"')}
- <ellipse cx="360" cy="410" rx="162" ry="28" fill="#07101b" opacity=".6" filter="url(#mp-cg-soft)"/>${floor}<g data-part="mesh">${cgMesh(0)}</g>
- <path d="M102 190V118H174 M546 118H618V190 M102 340V410H174 M546 410H618V340" stroke="#657695" stroke-width=".8" fill="none" opacity=".45"/>
- ${mText(99,102,'PERSPECTIVE',8,'#7c90b1','letter-spacing="1.5"')}${mText(622,433,'SUBDIVISION / SHADED',8,'#7c90b1','text-anchor="end" letter-spacing="1.1"')}
- ${mLine(34,476,686,476,'#3e4b63')}${mText(34,503,'형태를 만들고, 재질과 빛으로 완성합니다.',13,'#c0cce2')}${mText(34,528,'MODELING',8,'#829bbf','letter-spacing="1.5"')}${mText(254,528,'MATERIAL',8,'#829bbf','letter-spacing="1.5"')}${mText(470,528,'LIGHTING',8,'#829bbf','letter-spacing="1.5"')}
- <circle cx="658" cy="519" r="13" fill="url(#mp-cg-swatch)" stroke="#7186ab" stroke-width=".7"/>`, `<filter id="mp-cg-soft"><feGaussianBlur stdDeviation="12"/></filter><radialGradient id="mp-cg-swatch" cx=".3" cy=".25"><stop stop-color="#e8f2ff"/><stop offset=".4" stop-color="#93adc8"/><stop offset="1" stop-color="#263c58"/></radialGradient>`);
- },
- edit(){
- const regs=[[150,63],[565,63],[150,475],[565,475]].map(([x,y])=>mLine(x-12,y,x+12,y,'#8d9483','stroke-width=".8"')+mLine(x,y-12,x,y+12,'#8d9483','stroke-width=".8"')).join('');
- return motionShell('edit',`${mText(32,37,'05 / EDITORIAL COMPOSITION',10,'#727c68','letter-spacing="1.5"')}${mText(687,37,'TYPE · IMAGE · GRID',9,'#727c68','text-anchor="end" letter-spacing="1"')}${regs}
- <g filter="url(#mp-edit-shadow)">${mRect(166,77,382,384,'#f8f7ef',0,'stroke="#c9cbbd"')}
- <g data-part="poster-colour">${mRect(391,77,157,384,'#d6df9e')}<circle cx="435" cy="231" r="86" fill="#67734a"/><circle cx="435" cy="231" r="62" fill="#d6df9e"/><circle cx="435" cy="231" r="38" fill="#67734a"/></g>
- <g data-part="poster-type">${mText(192,109,'VISUAL STUDY / No. 01',7,'#65704f','letter-spacing="1.6"')}${mText(185,195,'FORM',77,'#2c3524','font-family="Georgia,serif" letter-spacing="-5"')}${mText(192,257,'&',55,'#2c3524','font-family="Georgia,serif" font-style="italic"')}${mText(185,333,'FIELD',77,'#2c3524','font-family="Georgia,serif" letter-spacing="-5"')}${mLine(194,356,520,356,'#6d7953','stroke-width="1"')}${mText(194,380,'형태와 여백 사이',17,'#4e5b3c','font-weight="550"')}${mText(194,405,'A study of type, shape and balance.',8,'#6e795c')}${mText(194,433,'SBS AIX / GRAPHIC DESIGN',7,'#6e795c','letter-spacing="1"')}</g></g>
- <g data-part="poster-guides" fill="none" stroke="#bd8970" stroke-width=".7" stroke-dasharray="3 5">${mLine(192,60,192,480,'#bd8970')}${mLine(520,60,520,480,'#bd8970')}${mLine(150,142,565,142,'#bd8970')}${mLine(150,356,565,356,'#bd8970')}</g>
- ${mText(35,136,'01',11,'#8b957d')}${mText(35,156,'GRID',8,'#8b957d','letter-spacing="1"')}${mLine(35,172,111,172,'#bac1ae')}${mText(35,226,'02',11,'#8b957d')}${mText(35,246,'TYPE',8,'#8b957d','letter-spacing="1"')}${mLine(35,262,111,262,'#bac1ae')}${mText(35,316,'03',11,'#8b957d')}${mText(35,336,'BALANCE',8,'#8b957d','letter-spacing="1"')}
- ${mText(34,522,'그리드 위에서, 메시지가 선명해지는 과정.',12,'#68765a')}${['#2c3524','#67734a','#d6df9e','#f8f7ef'].map((c,i)=>mRect(581+i*24,510,18,18,c,2,'stroke="#8a9679" stroke-width=".5"')).join('')}`);
- },
- interior(){
- const P=(x,y,z)=>[360+(x-y)*39,156+(x+y)*22-z*41];
- const poly=(pts,fill,stroke='#939a86',extra='')=>`<polygon points="${pts.map(v=>P(...v).join(',')).join(' ')}" fill="${fill}" stroke="${stroke}" stroke-width=".8" stroke-linejoin="round" ${extra}/>`;
- const line=(a,b,col='#a3ac96',extra='')=>{let p=P(...a),q=P(...b);return mLine(...p,...q,col,extra)};
- const box=(x,y,z,w,d,h,c)=>poly([[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]],c[0])+poly([[x,y+d,z],[x+w,y+d,z],[x+w,y+d,z+h],[x,y+d,z+h]],c[1])+poly([[x+w,y,z],[x+w,y+d,z],[x+w,y+d,z+h],[x+w,y,z+h]],c[2]);
- let room=poly([[0,0,0],[6,0,0],[6,0,3.2],[0,0,3.2]],'#e9e8dd')+poly([[0,0,0],[0,6,0],[0,6,3.2],[0,0,3.2]],'#f8f5e9')+poly([[0,0,0],[6,0,0],[6,6,0],[0,6,0]],'#d7d3bd');
- for(let x=.5;x<6;x+=.5)room+=line([x,0,0],[x,6,0],'#c3c5ad','stroke-width=".65"');
- room+=poly([[.8,0,.6],[4.9,0,.6],[4.9,0,2.85],[.8,0,2.85]],'#bacdca','#9eaf9f')+line([2.85,0,.6],[2.85,0,2.85],'#f3f2e6','stroke-width="4"')+line([.8,0,1.7],[4.9,0,1.7],'#f3f2e6','stroke-width="3"');
- room+=poly([[1.1,1.5,.015],[5,1.5,.015],[5,5.3,.015],[1.1,5.3,.015]],'#f0ebdc','#c7c2b2');
- room+=box(.35,1.2,0,1.35,3.8,.7,['#b8bea6','#929f82','#7f9279'])+box(.35,1.2,.7,.35,3.8,.85,['#bac1aa','#99a78c','#8b9b82'])+box(.35,1.2,.7,1.35,.35,.6,['#b6bfa8','#929f82','#7f9279'])+box(.35,4.65,.7,1.35,.35,.6,['#b6bfa8','#929f82','#7f9279']);
- for(let y=1.65;y<4.5;y+=1.1)room+=box(.78,y,.7,.75,.95,.16,['#d2d5bf','#b3bda5','#a4b196']);
- room+=box(2.5,2.7,0,1.8,1.2,.16,['#847d68','#716d59','#68634e'])+box(2.65,2.85,.16,1.5,.9,.58,['#eee9d9','#d1d0bb','#b9bda6']);
- room+=poly([[2.85,3,.76],[3.55,3,.76],[3.55,3.5,.76],[2.85,3.5,.76]],'#e1b99a','#b89d80');
- room+=box(4.7,.4,0,.8,.8,.65,['#ddd4bc','#c3baa2','#aba68b']);
- const plant=P(5.1,.8,.65);room+=`<g transform="translate(${plant.join(' ')})"><path d="M0 0V-72 M0-18Q-32-16-31-48Q-8-47 0-18 M0-33Q29-35 31-62Q6-59 0-33 M0-53Q-21-63-14-83Q4-75 0-53" fill="#7e9477" stroke="#5e795f" stroke-width="1"/></g>`;
- const wire=poly([[0,0,0],[6,0,0],[6,6,0],[0,6,0]],'none','#7d8a75')+poly([[0,0,0],[0,0,3.2],[6,0,3.2],[6,0,0]],'none','#7d8a75')+poly([[0,0,0],[0,0,3.2],[0,6,3.2],[0,6,0]],'none','#7d8a75');
- return motionShell('interior',`${mText(32,37,'06 / ARCHITECTURAL STUDY',10,'#76836b','letter-spacing="1.5"')}${mText(686,37,'PLAN → MATERIAL → LIGHT',8,'#76836b','text-anchor="end" letter-spacing=".8"')}
- <ellipse cx="363" cy="428" rx="224" ry="31" fill="#7e856324" filter="url(#mp-interior-shadow)"/><g data-part="room-wire">${wire}</g><g data-part="room-material">${room}</g>
- <g data-part="room-light" opacity=".25">${poly([[.8,0,.03],[4.9,0,.03],[5.9,4.1,.03],[1.8,4.1,.03]],'#fff6d8','none')}</g>
- ${line([0,6.5,0],[6,6.5,0],'#829172')}${line([0,6.25,0],[0,6.75,0],'#829172')}${line([6,6.25,0],[6,6.75,0],'#829172')}${line([6.5,0,0],[6.5,6,0],'#829172')}${mText(220,447,'3,600',10,'#6a795b','transform="rotate(29 220 447)"')}${mText(520,435,'3,600',10,'#6a795b','transform="rotate(-29 520 435)"')}
- ${mLine(34,484,686,484,'#bdc7ac')}${mText(34,515,'공간의 구조에서, 재료와 빛의 분위기까지.',12,'#6b785d')}${['#f8f5e9','#b8bea6','#847d68','#bacdca'].map((c,i)=>mRect(570+i*27,504,20,20,c,1,'stroke="#a5b295" stroke-width=".6"')).join('')}`);
- },
- webtoon(){
- const inkPaths=[
- 'M81 350 Q88 314 118 302 L145 288 L145 264 M198 259 L200 287 Q232 299 251 322 L262 350',
- 'M132 165 Q124 190 130 222 Q138 251 164 266 Q182 270 199 248 Q213 228 211 203 L208 170',
- 'M127 202 Q115 192 113 207 Q114 223 130 226 M211 205 Q226 192 226 209 Q225 222 211 227',
- 'M131 191 Q145 182 158 190 M180 190 Q194 183 206 190 M137 202 Q146 196 155 201 M182 201 Q191 196 201 202 M145 200 L145 206 M191 200 L191 206',
- 'M170 204 L165 223 L173 226 M157 241 Q173 247 185 237',
- 'M127 209 Q108 185 112 158 Q105 122 140 112 Q163 92 195 108 Q224 108 234 142 Q248 170 224 207',
- 'M121 191 Q133 170 145 140 Q173 179 211 183 M143 134 Q179 157 217 157 M152 119 Q181 140 219 143',
- 'M116 167 Q96 197 107 247 Q105 278 88 301 M226 168 Q247 200 232 245 Q230 282 251 311',
- 'M118 239 Q114 269 107 285 M218 240 Q219 269 230 288 M147 286 L169 312 L198 287 M118 302 L136 350 M231 306 L216 350',
- 'M150 276 Q173 289 196 274 M168 313 L166 350',
- 'M50 88 H281 V350 H50Z M71 88 V350 M261 88V350 M50 126H281 M50 283H105 M237 283H281',
- 'M65 345 Q60 304 41 301 Q39 328 65 345 M63 340 Q82 311 89 319 Q89 341 63 346',
- 'M333 102 Q378 73 434 103 M331 128 Q376 102 428 126 Q381 157 331 128 M350 125 Q352 144 369 145 M400 122 Q399 144 382 145 M370 117 Q360 135 375 141 Q390 145 392 122',
- 'M480 102 Q514 75 562 98 M481 126 Q520 103 564 121 Q526 150 481 126 M500 119 Q496 139 515 141 Q537 139 532 117',
- 'M320 295 L463 245 L663 284 M320 449 L463 346 L663 449 M463 245V346 M320 295V449 M663 284V449',
- 'M340 288V434 M373 276V411 M402 266V389 M433 256V368 M493 250V362 M527 258V380 M567 266V402 M611 274V425',
- 'M340 315L373 301V334L340 352Z M402 291L433 277V309L402 329Z M493 277L527 288V319L493 302Z M567 302L611 315V349L567 328Z',
- 'M359 449L463 346L583 449 M320 420L463 329L663 409 M453 379Q449 362 457 357Q468 351 472 362L478 384 M456 383L450 405 M473 383L482 405',
- 'M546 342V391 M538 349L546 336L554 349 M330 451H650'
- ];
- const inks=inkPaths.map(d=>mPath(d,'none','#635269','pathLength="1"')).join('');
- return motionShell('webtoon',`${mText(32,37,'07 / DRAWING & STORYTELLING',10,'#8a718f','letter-spacing="1.4"')}${mText(686,37,'SKETCH → INK → COLOUR',8,'#8a718f','text-anchor="end" letter-spacing=".9"')}
- ${mRect(28,68,269,401,'#fcfaf6',3,'stroke="#bdb0bd"')}${mRect(313,68,379,136,'#fcfaf6',3,'stroke="#bdb0bd"')}${mRect(313,218,379,251,'#fcfaf6',3,'stroke="#bdb0bd"')}
- <g data-part="story-colour" opacity=".8"><path d="M113 153Q101 114 144 109Q177 87 205 110Q245 118 234 170L225 242L245 311L200 287L200 257Q229 216 208 175Q170 169 145 140Q136 181 127 207L130 234L144 264L145 288L105 305L115 239Z" fill="#d4c2d0"/><path d="M119 302L145 288L169 312L198 287L231 301L262 350H81Z" fill="#ddd6c7"/><path d="M50 88H281V126H50Z" fill="#dfebe8"/><path d="M320 295L463 245V346L320 449Z" fill="#e1d2c5"/><path d="M463 245L663 284V449L463 346Z" fill="#cddbd6"/><path d="M359 449L463 346L583 449Z" fill="#e9e2d8"/></g>
- <g data-part="story-ink" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" stroke-dashoffset="0">${inks}</g>
- ${mText(49,391,'창밖의 작은 장면도',14,'#7b6382')}${mText(49,415,'이야기의 시작이 된다.',14,'#7b6382')}${mText(49,447,'SCENE / 01',8,'#a58da9','letter-spacing="1.5"')}
- <g data-part="story-pen" transform="translate(190 120)"><path d="M0 0L32-32L40-24L8 8Z" fill="#625369" stroke="#f5edf5" stroke-width="1"/><path d="M0 0L-6 14L8 8Z" fill="#cdb8aa"/><path d="M-6 14L-3 6L1 10Z" fill="#58415d"/></g>
- ${mLine(34,490,686,490,'#cbb9cf')}${mText(34,521,'러프한 선이 장면과 표정으로 완성되는 과정.',12,'#8b7293')}${mText(686,521,'LINE STUDY / ORIGINAL VECTOR',8,'#a68daa','text-anchor="end" letter-spacing=".6"')}`);
- },
- oa(){
- const xs=[58,226,330,434,538],ws=[168,104,104,104,124],rows=[['항목','1월','2월','3월','합계'],['매출','1,200','1,380','1,620','4,200'],['재료비','310','290','340','940'],['인건비','520','520','520','1,560'],['광고비','120','160','180','460']];
- let cells='';rows.forEach((row,i)=>row.forEach((v,j)=>{cells+=mRect(xs[j],158+i*38,ws[j],38,i===0?'#e7efea':i===1?'#f2f7f3':'#fff',0,'stroke="#d3e0d7" stroke-width=".7"');cells+=mText(j===0?xs[j]+14:xs[j]+ws[j]-13,182+i*38,v,i===0?10:12,i===0?'#6c8a78':i===1?'#2f604a':'#5b7666',`${j===0?'':'text-anchor="end"'} ${i===1?'font-weight="600"':''}`);}));
- return motionShell('oa',`${mText(32,37,'08 / DATA & OFFICE SKILLS',10,'#5d8673','letter-spacing="1.4"')}${mText(686,37,'CALCULATE → VISUALIZE',8,'#5d8673','text-anchor="end" letter-spacing="1"')}
- <g filter="url(#mp-oa-shadow)">${mRect(34,70,652,296,'#fff',10,'stroke="#b5cec0"')}${mRect(34,70,652,43,'#315d4b',10)}${mRect(34,94,652,19,'#315d4b')}${mText(56,97,'월별 운영 데이터',13,'#e5f0e7')}${mText(666,96,'WORKSHEET / EXAMPLE',8,'#b6d0bf','text-anchor="end" letter-spacing="1"')}
- ${mRect(52,125,56,24,'#edf3ef',4)}${mText(80,141,'E2',10,'#688c77','text-anchor="middle"')}${mText(129,142,'ƒx',14,'#6d967f','font-family="Georgia,serif" font-style="italic"')}${mRect(152,124,511,26,'#f4f8f5',3,'stroke="#d5e4da"')}${mText(166,142,'=SUM(B2:D2)',12,'#4c795d','font-family="monospace"')}${cells}</g>
- <g data-part="sheet-selection"><rect x="225" y="195" width="313" height="39" fill="#7dab9615" stroke="#659c7d" stroke-width="1.7"/><rect x="534" y="230" width="6" height="6" fill="#659c7d"/></g>
- <g data-part="sheet-total">${mRect(537,195,126,40,'#dcebdd',0,'stroke="#4e8362" stroke-width="1.5"')}${mText(649,221,'4,200',15,'#315b3f','text-anchor="end" font-weight="700"')}</g>
- ${mRect(34,390,273,132,'#dce9de',8)}${mText(56,416,'QUARTERLY TOTAL',8,'#678b71','letter-spacing="1.1"')}${mText(56,462,'4,200',39,'#376245','font-weight="550" letter-spacing="-2"')}${mText(56,490,'예시 데이터 / 단위: 만원',10,'#74927c')}
- ${mRect(325,390,361,132,'#fff',8,'stroke="#c6dccd"')}${mText(345,415,'월별 매출',10,'#63866c')}${mLine(349,490,664,490,'#c5d7c8')}${mRect(389,444,44,46,'#a4c3ad',4,'data-part="bar1"')}${mRect(483,437,44,53,'#7fa78b',4,'data-part="bar2"')}${mRect(577,428,44,62,'#4f815f',4,'data-part="bar3"')}${[411,505,599].map((x,i)=>mText(x,509,(i+1)+'월',8,'#8aa58e','text-anchor="middle"')).join('')}`);
- },
- startup(){
- const card=(x,y,n,tag,title,body,colour,content)=>`<g data-part="venture-${n}" filter="url(#mp-startup-shadow)">${mRect(x,y,196,257,'#fffcf5',10,'stroke="#d9c2a1"')}${mRect(x,y,196,8,colour,5)}${mText(x+18,y+32,'0'+n+' / '+tag,8,'#9d8059','letter-spacing="1.1"')}${mText(x+18,y+62,title,21,'#674c30','font-weight="600" letter-spacing="-.6"')}${mText(x+18,y+86,body,10,'#a38a67')}${content}${mLine(x+18,y+217,x+178,y+217,'#e6d6be')}${mText(x+18,y+239,'한 단계씩 구체적으로',9,'#aa9371')}</g>`;
- return motionShell('startup',`${mText(32,37,'09 / FROM IDEA TO ACTION',10,'#a27d4b','letter-spacing="1.4"')}${mText(686,37,'BUSINESS DESIGN STUDY',8,'#a27d4b','text-anchor="end" letter-spacing="1"')}
- ${mText(34,87,'작게 시작하고, 구체적으로 만들기.',25,'#654b30','font-weight="550" letter-spacing="-.8"')}
- <path d="M121 445H599" fill="none" stroke="#d9bd92" stroke-width="1"/><path data-part="venture-path" d="M121 445H599" fill="none" stroke="#9e7642" stroke-width="2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"/>
- ${card(30,129,1,'DISCOVER','아이디어','누구의 어떤 문제를 풀까요?','#d5b37b',`${mRect(48,237,160,91,'#f1e8d6',5)}${mText(61,260,'WHO',7,'#ae9267','letter-spacing="1"')}${mLine(61,273,184,273,'#c9b48f')}${mText(61,293,'WHAT / WHY',7,'#ae9267','letter-spacing="1"')}${mLine(61,306,161,306,'#c9b48f')}`)}
- ${card(262,129,2,'BUILD','브랜드','작은 결과물로 구체화합니다.','#a58a62',`<g transform="translate(326 238)"><path d="M0 10L58 0L85 18L27 29Z" fill="#b19977"/><path d="M0 10L27 29V91L0 71Z" fill="#a68b66"/><path d="M27 29L85 18V80L27 91Z" fill="#dfc69f"/>${mText(56,53,'STUDIO',7,'#775b37','text-anchor="middle" transform="rotate(-10 56 53)"')}${mText(56,69,'01',12,'#775b37','text-anchor="middle" transform="rotate(-10 56 69)"')}</g>`)}
- ${card(494,129,3,'LAUNCH','실행','반응을 확인하고 개선합니다.','#7f7656',`${mRect(512,237,160,91,'#eee8d8',5)}${mPath('M541 282L557 297L593 259','none','#7d8863','stroke-width="3" stroke-linecap="round" stroke-linejoin="round"')}${mText(612,274,'TEST',8,'#a18f6a','letter-spacing="1"')}${mText(612,292,'LEARN',8,'#a18f6a','letter-spacing="1"')}`)}
- ${[128,360,592].map((x,i)=>`<g data-part="venture-node${i+1}"><circle cx="${x}" cy="445" r="15" fill="#f6ead6" stroke="#b38e59"/><text x="${x}" y="449" text-anchor="middle" font-size="10" fill="#a07a42">0${i+1}</text></g>`).join('')}
- ${mText(34,514,'아이디어 → 브랜드 → 실행, 나의 일로 이어지는 과정.',12,'#9b7d56')}`);
- }
-};
-const ART=Object.fromEntries(Object.keys(PREMIUM).map(k=>[k,()=>PREMIUM[k]() ]));
-const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
-const ease=v=>{v=clamp(v);return 1-Math.pow(1-v,3)};
-function premiumFrame(id,time){
- const t=((time%16)+16)%16, f={}; const appear=(name,start)=>{let p=ease((t-start)/1.1);f[name]={opacity:p.toFixed(3),transform:`translate(0 ${(12*(1-p)).toFixed(2)})`};};
- if(id==='ai'){f.signal={'stroke-dashoffset':(-time*38).toFixed(1)};appear('inputs',0);appear('output1',1.6);appear('output2',2.7);appear('output3',3.8);f.core={opacity:(.88+.12*Math.sin(time*.9)**2).toFixed(3)};}
- if(id==='web'){const p=ease((t-1)/3),x=430-275*p,y=300+94*p;f.cursor={transform:`translate(${x.toFixed(2)} ${y.toFixed(2)})`,opacity:t<11?'1':'0'};f.selection={opacity:(t<4?1:1-ease((t-4)/1)).toFixed(3)};appear('prototype',3.5);f['web-image']={opacity:'1'};}
- if(id==='video'){const v=((time%12)+12)%12;f.playhead={transform:`translate(${(76+v*48).toFixed(2)} 0)`};f.shot1={opacity:v<4?'1':'0'};f.shot2={opacity:v>=4&&v<8?'1':'0'};f.shot3={opacity:v>=8?'1':'0'};const title=ease(v/.8)*(1-ease((v-3)/.8));f['video-title']={opacity:title.toFixed(3),transform:`translate(0 ${(12*(1-title)).toFixed(2)})`};f.timecode={textContent:`00:00:${String(Math.floor(v)).padStart(2,'0')}:${String(Math.floor(v*24)%24).padStart(2,'0')}`};}
- if(id==='cg'){f.mesh={innerHTML:cgMesh(time)};}
- if(id==='edit'){let p=ease((t-.5)/2),q=ease((t-1.6)/2);f['poster-colour']={opacity:p.toFixed(3),transform:`translate(${(18*(1-p)).toFixed(2)} 0)`};f['poster-type']={opacity:q.toFixed(3),transform:`translate(0 ${(12*(1-q)).toFixed(2)})`};f['poster-guides']={opacity:(1-ease((t-5)/2)*.85).toFixed(3)};}
- if(id==='interior'){let p=ease((t-1.6)/3);f['room-wire']={opacity:(1-p*.8).toFixed(3)};f['room-material']={opacity:p.toFixed(3)};f['room-light']={opacity:(ease((t-5)/2)*.3).toFixed(3)};}
- if(id==='webtoon'){let p=clamp(t/6);f['story-ink']={'stroke-dashoffset':(1-p).toFixed(3)};f['story-colour']={opacity:(ease((t-5)/2)*.9).toFixed(3)};f['story-pen']={opacity:t<6?'1':'0',transform:`translate(${(125+p*90).toFixed(2)} ${(132+p*178).toFixed(2)})`};}
- if(id==='oa'){f['sheet-selection']={opacity:(1-ease((t-3)/1)).toFixed(3)};appear('sheet-total',2);[46,53,62].forEach((h,i)=>{const p=ease((t-3-i*.45)/1.5);f['bar'+(i+1)]={height:(h*p).toFixed(2),y:(490-h*p).toFixed(2)};});}
- if(id==='startup'){[1,2,3].forEach((n,i)=>{appear('venture-'+n,i*1.5);appear('venture-node'+n,i*1.5+.2)});f['venture-path']={'stroke-dashoffset':(1-ease((t-.8)/4)).toFixed(3)};}
- return f;
-}
-let artRAF=0, artClock=0;
-function startArt(reset=true){
- cancelAnimationFrame(artRAF);
- const scenes=Array.from(document.querySelectorAll('svg[data-motion-kind]')).map(svg=>({svg,id:svg.dataset.motionKind,nodes:{}}));
- const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- const t0=performance.now(), offset=reset?0:artClock;let last=-100;
- const draw=t=>{
-  if(t-last<42&&!reduced){artRAF=requestAnimationFrame(draw);return;}last=t;
-  let alive=false;artClock=offset+(t-t0)/1000;
-  for(const scene of scenes){if(!scene.svg.isConnected)continue;alive=true;if(scene.svg.getBoundingClientRect){const r=scene.svg.getBoundingClientRect();if(r.bottom<0||r.top>window.innerHeight)continue;}const attrs=premiumFrame(scene.id,(reduced||document.body.classList.contains('motion-paused'))?9:artClock);for(const [key,values]of Object.entries(attrs)){const node=scene.nodes[key]||(scene.nodes[key]=scene.svg.querySelector(`[data-part="${key}"]`));if(!node)continue;for(const [attr,value]of Object.entries(values)){if(attr==='innerHTML')node.innerHTML=value;else if(attr==='textContent')node.textContent=value;else node.setAttribute(attr,value);}}}
-  if(alive&&!reduced&&!document.body.classList.contains('motion-paused'))artRAF=requestAnimationFrame(draw);
- };
- artRAF=requestAnimationFrame(draw);
-}
-
+const ART=Object.fromEntries(AIXMotion.ids.map(id=>[id,()=>AIXMotion.mount(id)]));
+let artRAF=0;function startArt(reset=true){AIXMotion.start(reset)}
 
 /* ---------- 진행형 화면 ---------- */
 const STEPS=[["intro","시작"],["test","적성검사"],["result","나의 결과"],["course","과정 살펴보기"],["dict","직무 사전"],["promo","학원 프로모션"],["faq","자주 묻는 질문"],["talk","상담 신청"]];
@@ -1239,7 +1046,7 @@ const SCREENS = {
       <div class="meta" data-r><span>${FIXED?"약 2분":"약 3분"}</span><span>${TEST.length}문항</span><span>결과 바로 확인</span></div>
       <div class="acts" data-r><button type="button" class="btn" data-go="test">적성검사 시작하기</button><button type="button" class="btn ghost" data-go="course">과정 먼저 보기</button></div>
     </div>
-    <div class="art" data-r><div class="motion-frame"><div class="motion-heading"><strong>${MOTION_LABELS[d?d.id:"all"]}</strong><span>SBS AIX / HONGDAE</span></div>${ART[d?d.id:TH]?ART[d?d.id:TH]():hexSVG({code:d?CODES[d.id].code:"",color:d?d.color:"#c8553d"})}<div class="motion-caption"><span>분야별 작업 흐름을 표현한 모션 일러스트</span><button type="button" class="motion-control" data-motion-toggle aria-pressed="false">모션 정지</button></div></div></div>
+    <div class="art" data-r><div class="motion-frame"><div class="motion-heading"><strong>${MOTION_LABELS[d?d.id:"all"]}</strong><span>SBS AIX / HONGDAE</span></div>${ART[d?d.id:TH]?ART[d?d.id:TH]():hexSVG({code:d?CODES[d.id].code:"",color:d?d.color:"#c8553d"})}<div class="motion-caption"><span>분야별 작업 과정을 표현한 모션 그래픽</span><button type="button" class="motion-control" data-motion-toggle aria-pressed="false">모션 정지</button></div></div></div>
   </div>`;
  },
  test(){ return `<div class="wrapx narrow"><div class="tbox" id="testBox"></div></div>`; },
@@ -1703,7 +1510,7 @@ document.addEventListener("click",e=>{
   const b=e.target.closest("[data-motion-toggle]");if(!b)return;
   const paused=document.body.classList.toggle("motion-paused");
   document.querySelectorAll("[data-motion-toggle]").forEach(x=>{x.textContent=paused?"모션 재생":"모션 정지";x.setAttribute("aria-pressed",String(paused));});
-  if(paused)cancelAnimationFrame(artRAF);else startArt(false);
+  AIXMotion.pause(paused);
 });
 window.addEventListener("hashchange", render);
 render();
