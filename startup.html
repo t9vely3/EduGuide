@@ -547,7 +547,113 @@ h1{font-size:clamp(34px,4.05vw,57px);line-height:1.24;letter-spacing:-.055em;fon
 .motion-frame{padding:0;border:0;box-shadow:none;background:transparent;overflow:visible}.motion-heading{display:none}.motion-frame .premium-art{display:block;width:100%;height:auto;max-width:none;border-radius:14px;overflow:hidden}.motion-caption{border:0;padding:12px 2px 0;font-size:10px}.intro-layout .art{min-width:0}
 @media(max-width:600px){.motion-frame{padding:0}.motion-caption{font-size:9px;gap:8px}.motion-frame .premium-art{border-radius:10px}}
 </style><link rel="stylesheet" href="aix-motion.css?v=20261130"><script src="aix-motion-render-v2.js"></script><style>.interest-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:26px 0}.interest-card{padding:24px;border:1px solid var(--line2);background:var(--glass);border-radius:12px}.interest-card h3{font-size:19px;margin:0 0 12px;color:var(--ink)}.interest-card p{font-size:15px;line-height:1.8;margin:8px 0;color:var(--sub)}.interest-card small{font-size:12px;color:var(--mut)}.interest-course{font-size:13px!important;color:var(--ca)!important;line-height:1.7}.interest-options{display:grid;gap:12px;margin:26px 0}.interest-options .topt{align-items:flex-start;text-align:left;padding:19px}.interest-options .topt b{display:block;line-height:1.5}.interest-options .topt small{display:block;font-size:14px;line-height:1.7;margin-top:6px;color:var(--sub)}.interest-options .ck{flex-shrink:0;margin-top:3px}.interest-help{font-size:14px!important;line-height:1.8;color:var(--sub);margin:16px 0}.interest-label{display:block;font-size:14px;margin:24px 0 10px}#interestFree{width:100%;font:inherit;font-size:15px;padding:16px;border:1px solid var(--line2);border-radius:9px;background:var(--glass);color:var(--ink);resize:vertical}.interest-intro{font-size:14px;line-height:1.8;color:var(--ca);max-width:560px}.interest-result{max-width:1040px}.interest-highlight{padding:24px;background:var(--glass2);border:1px solid var(--line2);border-radius:14px;margin-top:30px}.interest-highlight h2{font-size:20px}.interest-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.interest-tags span{font-size:15px;padding:10px 15px;background:var(--bg);border:1px solid var(--line2);border-radius:8px}.interest-result h1{font-size:clamp(30px,4vw,48px)}@media(max-width:640px){.interest-grid{grid-template-columns:1fr}.interest-card{padding:20px}.interest-options .topt{padding:16px}.interest-intro{font-size:13px}}.topt:focus-visible,.btn:focus-visible{outline:3px solid var(--ca);outline-offset:3px}
-</style><script src="aix-interest-courses-v4.js"></script></head>
+</style><script src="aix-interest-courses-v4.js?v=5"></script><style id="v5-style">/* v5: 적성검사 / 상담 내용 체크 / 둘 다 */
+.v5-barwrap{max-width:1280px;margin:0 auto;padding:16px max(5vw,22px) 0}
+.v5-barwrap+.wrapx{min-height:calc(100% - 74px)}
+.v5-bar{display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;border:1px solid var(--ca);border-radius:var(--radius,10px);background:var(--glass2);background:color-mix(in srgb,var(--ca) 16%,var(--glass));color:var(--ink);font:inherit;font-size:14.5px;line-height:1.45;text-align:left;cursor:pointer;transition:transform .2s,background .2s}
+.v5-bar:hover{transform:translateY(-1px);background:color-mix(in srgb,var(--ca) 24%,var(--glass))}
+.v5-bar b{flex:1;font-weight:700;letter-spacing:-.02em}
+.v5-click{flex:none;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--ca);animation:v5blink 1.4s ease-in-out infinite}
+.v5-evt-badge{display:inline-block;flex:none;font-size:11px;font-weight:800;letter-spacing:.14em;line-height:1;padding:6px 8px;border-radius:4px;background:var(--ca);color:var(--bg)}
+@keyframes v5blink{50%{opacity:.3}}
+.v5-event{padding:24px;border:1px solid var(--ca);border-radius:14px;background:var(--glass2);background:color-mix(in srgb,var(--ca) 14%,var(--glass));margin-bottom:34px}
+.v5-event b{display:block;font-size:clamp(21px,2.6vw,27px);line-height:1.4;letter-spacing:-.035em;margin:14px 0 8px;color:var(--ink)}
+.v5-event p{margin:0;font-size:14px;line-height:1.7;color:var(--sub)}
+.v5-modes{display:grid;gap:12px;margin-top:22px}
+.v5-mode{position:relative;display:grid;grid-template-columns:46px 1fr;gap:3px 16px;align-items:center;width:100%;padding:20px 22px;border:1px solid var(--line2);border-radius:14px;background:var(--glass);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:transform .25s,border-color .25s,background .25s}
+.v5-mode:hover{transform:translateY(-2px);border-color:var(--ca);background:var(--glass2)}
+.v5-mode.rec{border-color:var(--ca)}
+.v5-mode em{grid-row:span 2;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:17px;background:var(--glass2);color:var(--ca);border:1px solid var(--line2)}
+.v5-mode b{font-size:18.5px;font-weight:750;letter-spacing:-.03em;padding-right:60px}
+.v5-mode span{font-size:13.5px;line-height:1.6;color:var(--sub)}
+.v5-mode i{position:absolute;top:16px;right:16px;font-style:normal;font-size:11.5px;font-weight:700;padding:5px 9px;border-radius:999px;background:var(--ca);color:var(--bg)}
+.v5-mode i.ok{background:var(--glass2);color:var(--ink);border:1px solid var(--line2)}
+.v5-help{font-size:14px;line-height:1.75;color:var(--sub);margin:14px 0 0}
+.v5-flow{display:flex;align-items:center;gap:10px;margin-bottom:22px;font-size:13px}
+.v5-flow span{padding:7px 12px;border-radius:999px;border:1px solid var(--line2);color:var(--sub)}
+.v5-flow span.on{border-color:var(--ca);color:var(--ink);font-weight:700}
+.v5-flow span.ok{color:var(--ink)}.v5-flow span.ok:after{content:" ✓";color:var(--ca)}
+.v5-flow i{flex:0 0 24px;height:1px;background:var(--line2)}
+.v5-okline{padding:14px 16px;border-radius:10px;background:var(--glass2);border:1px solid var(--ca);font-size:15px;font-weight:600;color:var(--ink);margin:0 0 24px}
+.tbox.v5-wide{max-width:860px;margin:0 auto;width:100%}
+.v5-q{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.v5-q h3{font-size:16.5px;font-weight:700;margin:0 0 13px;color:var(--ink);letter-spacing:-.02em}
+.v5-q h3 small{font-size:12px;font-weight:500;color:var(--sub);margin-left:6px}
+.v5-sub{font-size:13px;font-weight:700;color:var(--ca);margin:16px 0 8px}
+.v5-chips{display:flex;flex-wrap:wrap;gap:8px}
+.v5-chip{padding:11px 16px;border:1px solid var(--line2);border-radius:999px;background:var(--glass);color:var(--ink);font:inherit;font-size:14.5px;line-height:1.3;cursor:pointer;transition:background .2s,border-color .2s}
+.v5-chip:hover{border-color:var(--ca)}
+.v5-chip.on{background:var(--ca);border-color:var(--ca);color:var(--bg);font-weight:700}
+.v5-goals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.v5-goal{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;width:100%;padding:15px 16px;border:1px solid var(--line2);border-radius:12px;background:var(--glass);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:background .2s,border-color .2s}
+.v5-goal:hover{border-color:var(--ca)}
+.v5-goal .ck{width:22px;height:22px;margin-top:1px;border-radius:6px;border:1.5px solid var(--line2);display:grid;place-items:center}
+.v5-goal.on{border-color:var(--ca);background:var(--glass2)}
+.v5-goal.on .ck{background:var(--ca);border-color:var(--ca)}
+.v5-goal.on .ck:after{content:"";width:6px;height:10px;border:solid var(--bg);border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.v5-goal b{display:block;font-size:15px;font-weight:700;line-height:1.4}
+.v5-goal small{display:block;font-size:12.5px;line-height:1.55;color:var(--sub);margin-top:4px}
+.v5-goal small.cs{color:var(--ca);font-weight:600}
+#v5memo{width:100%;font:inherit;font-size:15px;padding:14px 16px;border:1px solid var(--line2);border-radius:10px;background:var(--inbg,var(--glass));color:var(--ink);resize:vertical}
+.v5-endnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+.v5-endnav .btn:last-child{flex:1;max-width:340px}
+.wrapx.v5-blk{min-height:auto!important;justify-content:flex-start}
+.v5-status{padding-bottom:0!important}
+.v5-status~.wrapx{min-height:auto}
+.v5-statusbox{display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px;padding:20px 22px;border:1px solid var(--ca);border-radius:14px;background:var(--glass2);background:color-mix(in srgb,var(--ca) 13%,var(--glass))}
+.v5-statusbox>div:first-child{flex:1;min-width:240px}
+.v5-statusbox b{display:block;font-size:18px;letter-spacing:-.03em;margin:10px 0;color:var(--ink)}
+.v5-ticks{display:flex;flex-wrap:wrap;gap:8px}
+.v5-ticks span{font-size:13px;padding:6px 11px;border-radius:6px;border:1px solid var(--line2);color:var(--sub)}
+.v5-ticks span.ok{border-color:var(--ca);color:var(--ink);font-weight:600}
+.v5-ticks span.ok:before{content:"✓ ";color:var(--ca)}
+.v5-save{font-size:12.5px;color:var(--sub);margin:10px 0 0}
+.v5-statusacts{display:flex;flex-wrap:wrap;gap:8px}
+.v5-sum{padding-top:24px!important}
+.v5-rows{margin-top:22px;border-top:1px solid var(--line2)}
+.v5-row{display:grid;grid-template-columns:170px 1fr;gap:16px;padding:16px 4px;border-bottom:1px solid var(--line)}
+.v5-row .k{font-size:13.5px;font-weight:600;color:var(--sub);padding-top:6px}
+.v5-tags{display:flex;flex-wrap:wrap;gap:6px}
+.v5-tags span{font-size:14px;padding:6px 11px;border-radius:6px;background:var(--glass2);color:var(--ink)}
+.v5-glist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.v5-glist div{padding:11px 13px;border-radius:8px;background:var(--glass2)}
+.v5-glist b{display:block;font-size:14.5px;color:var(--ink)}
+.v5-glist small{display:block;font-size:12px;color:var(--ca);margin-top:3px}
+.v5-tags .v5-none,.v5-none{background:none!important;color:var(--sub)!important;padding-left:0!important;font-size:14px}
+@media(max-width:640px){.v5-bar{font-size:13px;padding:11px 12px;gap:9px}.v5-bar .v5-click{display:none}.v5-mode{grid-template-columns:40px 1fr;padding:17px 16px}.v5-mode em{width:40px;height:40px;font-size:15px}.v5-mode b{font-size:16.5px}.v5-goals,.v5-glist{grid-template-columns:1fr}.v5-row{grid-template-columns:1fr;gap:8px}.v5-row .k{padding-top:0}.v5-endnav{flex-direction:column-reverse;align-items:stretch}.v5-endnav .btn:last-child{max-width:none}.v5-statusacts{width:100%}.v5-statusacts .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){.v5-click{animation:none}}
+/* A안: 빛이 지나가는 띠 */
+.v5-bar{position:relative;overflow:hidden;padding:14px 18px}
+.v5-shine{position:absolute;top:0;left:0;width:22%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);animation:v5shine 3s ease-in-out infinite;pointer-events:none}
+@keyframes v5shine{0%{transform:translateX(-120%) skewX(-20deg)}55%,100%{transform:translateX(480%) skewX(-20deg)}}
+.v5-plus{flex:none;font-size:12.5px;font-weight:900;padding:6px 11px;border-radius:999px;background:#ffcf5c;color:#2a1d00;animation:v5bounce 1.8s ease-in-out infinite}
+@keyframes v5bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}45%{transform:translateY(-2px)}}
+/* B안: 흔들리는 선물 상자 카드 */
+.v5-gift{display:flex;align-items:center;gap:20px;width:100%;margin:0 0 34px;padding:22px 24px;border:1px solid var(--ca);border-radius:16px;background:var(--glass2);background:color-mix(in srgb,var(--ca) 18%,var(--glass));color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:transform .2s}
+.v5-gift:hover{transform:translateY(-2px)}
+.v5-giftbox{flex:none;width:62px;height:62px;border-radius:16px;background:#ffcf5c;color:#2a1d00;display:grid;place-items:center;animation:v5wiggle 3s ease-in-out infinite}
+@keyframes v5wiggle{0%,70%,100%{transform:rotate(0)}74%{transform:rotate(-12deg)}80%{transform:rotate(10deg)}86%{transform:rotate(-7deg)}92%{transform:rotate(4deg)}}
+.v5-gifttx{flex:1;display:flex;flex-direction:column;gap:5px}
+.v5-gifttx small{font-size:13px;font-weight:800;color:var(--ca)}
+.v5-gifttx b{font-size:clamp(18px,2vw,21px);font-weight:800;line-height:1.4;letter-spacing:-.03em}
+.v5-giftbtn{flex:none;position:relative;display:grid;place-items:center;height:50px;padding:0 24px;border-radius:999px;background:#ffcf5c;color:#2a1d00;font-size:15px;font-weight:900}
+.v5-giftbtn i{position:absolute;inset:0;border-radius:999px;border:2px solid #ffcf5c;animation:v5ring 1.6s ease-out infinite}
+@keyframes v5ring{0%{transform:scale(.92);opacity:.85}100%{transform:scale(1.5,1.9);opacity:0}}
+.v5-giftwrap{margin:6px 0 8px}
+@media(max-width:640px){.v5-plus{font-size:11.5px;padding:5px 9px}.v5-gift{flex-wrap:wrap;gap:14px;padding:18px}.v5-giftbox{width:52px;height:52px}.v5-gifttx{min-width:0;flex:1 1 180px}.v5-giftbtn{width:100%}}
+@media(prefers-reduced-motion:reduce){.v5-shine,.v5-plus,.v5-giftbox,.v5-giftbtn i{animation:none}}
+/* 첫 화면: 자연스러운 프로모션 안내 */
+.v5-soft{font:inherit;text-align:left;cursor:pointer;width:100%;display:flex;align-items:flex-start;gap:12px;margin-top:22px;max-width:520px;padding:14px 16px;border-radius:12px;background:var(--glass);border:1px solid var(--line);color:var(--sub);font-size:14px;line-height:1.7;text-decoration:none;transition:border-color .25s,background .25s}
+.v5-soft:hover{border-color:var(--ca);background:var(--glass2)}
+.v5-soft b{color:var(--ink);font-weight:700}
+.v5-soft em{display:block;margin-top:4px;font-style:normal;font-size:13px;font-weight:700;color:var(--ca)}
+.v5-soft em:after{content:" →";display:inline-block;transition:transform .25s}
+.v5-soft:hover em:after{transform:translateX(3px)}
+.v5-softic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--glass2);color:var(--ca);animation:v5float 4s ease-in-out infinite}
+.v5-softic svg{width:20px;height:20px}
+@keyframes v5float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.v5-softic{animation:none}}
+</style></head>
 <body>
 <div id="app"></div>
 
@@ -1530,81 +1636,339 @@ document.addEventListener("click",e=>{
 });
 window.addEventListener("hashchange", render);
 /* Interest survey v4: explicit choices, no inferred suitability score. */
-const INTEREST_CATALOG = window.AIX_INTEREST_CATALOG || {"ai": [["AI 에이전트·업무 자동화", "반복 업무를 줄이고, 여러 작업을 연결하는 AI 도구를 만들고 싶어요", "AI에이전트 서포터 · AI에이전트 프로젝트"], ["AI 프롬프트·업무 활용", "질문과 지시를 설계하고 문서·자료 정리에 AI를 활용하고 싶어요", "AI프롬프트 1~2"], ["바이브코딩·웹 서비스", "아이디어를 자연어로 설명하며 웹 화면이나 도구를 만들고 싶어요", "바이브 자연어 · 바이브 디자인 · 코딩포폴"], ["AI 디자인·이미지", "기존 디자인 작업에 AI 이미지 제작과 편집을 활용하고 싶어요", "AI포토웍스 · AI디일러 · AI레퍼런스"], ["AI 영상·유튜브", "AI로 영상과 모션을 만들고 편집 작업에 연결하고 싶어요", "AI모션 · AI유튜브 · AI영상디자인 · AI영상"], ["AI·데이터 자격 준비", "AI와 데이터 관련 자격 준비 방향을 알아보고 싶어요", "AICE · ADSP (과정별 상담)"]], "web": [["UI/UX 기획·화면 설계", "앱이나 웹의 이용 흐름과 화면을 설계하고 싶어요", "UI/UX · 피그마 1~2"], ["웹 퍼블리싱", "디자인한 웹 화면을 실제로 구현하고 싶어요", "웹 1~3 · 퍼블리싱"], ["바이브코딩", "자연어로 아이디어를 설명하고 웹 서비스를 제작하고 싶어요", "바이브 자연어 · 바이브 디자인"], ["AI 에이전트·자동화", "업무를 도와주는 AI와 자동화 프로젝트를 만들고 싶어요", "AI에이전트 서포터 · 프로젝트"], ["브랜딩·웹 비주얼", "브랜드를 보여 주는 디자인과 웹 비주얼을 만들고 싶어요", "어드밴스 · 브랜딩디자인 · 디자인포폴"], ["마케팅 콘텐츠", "홍보 목적의 이미지·영상 콘텐츠를 제작하고 싶어요", "콘텐츠 바이럴 · 콘텐츠 팝업"], ["웹·코딩 포트폴리오", "디자인 또는 구현 역량을 보여 주는 작품을 정리하고 싶어요", "디자인포폴 · 코딩포폴 · 포폴디렉터 · 포트폴리오"]], "edit": [["포토샵·일러스트 기초", "사진 편집과 그래픽 제작의 기본기를 배우고 싶어요", "포토샵 · 일러스트 · AI포토웍스 · AI디일러"], ["편집·출판 디자인", "책자와 인쇄물의 글·이미지 배치를 디자인하고 싶어요", "인디자인 · 디자인포폴"], ["브랜드 디자인", "브랜드의 개성과 시각 체계를 표현하고 싶어요", "어드밴스 · 브랜딩디자인"], ["디지털 드로잉·콘셉트", "시각적인 아이디어를 스케치와 그림으로 표현하고 싶어요", "컨셉드로잉 · 디지털드로잉"], ["UI/UX·피그마", "인쇄물 외에 앱·웹 화면 디자인도 알아보고 싶어요", "UI/UX · 피그마 1~2"], ["AI 활용 디자인", "디자인 작업에 생성형 AI를 함께 활용하고 싶어요", "AI프롬프트 · AI포토웍스 · AI디일러"], ["디자인 포트폴리오", "취업이나 진학을 위해 작품의 방향과 구성을 잡고 싶어요", "디자인포폴 · 포폴디렉터 · 포트폴리오"]], "interior": [["인테리어 설계·도면", "공간을 계획하고 도면으로 표현하고 싶어요", "컨셉드로잉 · 캐드 1~2"], ["스케치업 공간 모델링", "공간의 형태와 배치를 3D로 만들고 싶어요", "스케치업 1~3"], ["3D맥스·공간 시각화", "공간의 재질과 빛을 표현한 완성도 높은 이미지를 만들고 싶어요", "3D맥스 1~3 · 공간/제품포폴"], ["BIM", "건축 정보를 포함한 모델링 방향을 알아보고 싶어요", "BIM 1~2"], ["실내건축·건축제도 자격", "공간 분야 자격증 준비가 목적이에요", "실내건축자격증 · 전산응용건축제도"], ["제품디자인·라이노", "공간이 아니라 제품의 형태를 설계하고 싶어요", "제품 스케치 · 라이노 · 공간/제품포폴"], ["기계설계·인벤터", "기계 부품과 기계 도면을 배우고 싶어요", "캐드 · 인벤터 · 전산응용기계제도"], ["AI 인테리어·포트폴리오", "AI로 공간 아이디어를 발전시키거나 작품을 정리하고 싶어요", "AI프롬프트 · AI인테리어 · 포폴디렉터"]], "video": [["유튜브·크리에이터", "내 채널을 위한 콘텐츠를 기획하고 제작하고 싶어요", "유크리 1~2 · 스토리보드"], ["프리미어·영상 편집", "컷 편집과 영상 구성의 기본부터 배우고 싶어요", "프리미어 · 영상편집실전 1~4"], ["자막·2D 모션그래픽", "움직이는 글자와 그래픽을 영상에 넣고 싶어요", "에펙 · 플랫모션 · 모션포폴2D"], ["합성·영상 효과", "여러 영상 요소를 합성하고 효과를 만들고 싶어요", "합성에펙"], ["3D 모션그래픽", "입체적인 그래픽과 움직이는 디자인을 만들고 싶어요", "시포디 1~3 · 블렌더 · Visual Motion · 모션포폴 2D/3D"], ["AI 영상 제작", "AI로 영상 소스를 만들고 편집과 연결하고 싶어요", "AI프롬프트 · AI모션 · AI유튜브 · AI영상디자인"], ["영상 포트폴리오", "취업이나 작업 의뢰를 위한 작품을 완성하고 싶어요", "영상편집포폴 · 포폴디렉터 · 포트폴리오"]], "cg": [["3D 모델링·조형", "캐릭터나 사물의 형태를 3D로 만들고 싶어요", "마야기초 · 모델링 1~3 · 지브러쉬 1~2"], ["룩뎁·재질·조명", "모델의 표면과 빛을 조절해 완성된 모습을 만들고 싶어요", "룩뎁 1~3"], ["후디니·효과 제작", "시뮬레이션과 절차적 효과 제작을 알아보고 싶어요", "후디니 1~3"], ["언리얼·실시간 표현", "실시간으로 확인하는 3D 장면을 만들고 싶어요", "언리얼 1~3"], ["3D 애니메이션", "캐릭터와 사물이 움직이는 장면을 만들고 싶어요", "애니메이션 1~3"], ["컴포지팅·합성", "여러 렌더와 영상 요소를 하나의 장면으로 합치고 싶어요", "컴포지팅 1~3 · 합성에펙"], ["블렌더·AI VFX", "블렌더 또는 AI를 활용하는 CG 방향이 궁금해요", "블렌더 · AI VFX · AI모션"], ["CG 포트폴리오", "희망 직무에 맞춰 CG 작품을 완성하고 싶어요", "마야포폴 · 포폴디렉터 · 마야 포트폴리오"]], "webtoon": [["드로잉 기본기", "관찰과 표현, 형태를 그리는 기초부터 배우고 싶어요", "컨셉드로잉 · 디지털드로잉"], ["캐릭터·일러스트", "내 캐릭터나 한 장의 그림을 완성하고 싶어요", "디지털드로잉 · 크리에이터굿즈"], ["웹툰 스토리·연출", "이야기를 장면과 컷으로 나누어 표현하고 싶어요", "스토리보드 · 웹툰"], ["웹툰 제작", "연재 형식의 웹툰 작업을 배우고 싶어요", "웹툰 1~24"], ["크리에이터 굿즈", "그림과 캐릭터를 굿즈로 발전시키고 싶어요", "크리에이터굿즈 1~24"], ["AI 레퍼런스·모델링 활용", "작화에 참고할 이미지와 제작 보조 방법을 알아보고 싶어요", "AI프롬프트 · AI레퍼런스 · AI모델링"]], "oa": [["엑셀 실무", "업무 자료를 정리하고 엑셀을 활용하고 싶어요", "엑셀실무 · 컴활2급"], ["컴퓨터활용능력", "컴활 자격 준비가 목적이에요", "컴활1급 · 컴활2급"], ["MOS", "오피스 프로그램 활용 자격을 준비하고 싶어요", "모스 MOS"], ["전산회계·전산세무", "회계·세무 분야 취업이나 자격을 준비하고 싶어요", "전산회계1급 · 전산세무2급 · 전산세무1급"], ["AI 업무 자동화", "반복 사무를 줄이는 AI 도구를 만들고 싶어요", "AI프롬프트 · AI에이전트 서포터 · 프로젝트"], ["데이터·AI 자격", "데이터와 AI 분야의 자격 준비가 궁금해요", "ADSP · AICE"]], "startup": [["브랜드·디자인 활용", "사업에 필요한 시각 디자인을 직접 만들고 싶어요", "브랜딩디자인 · 포토샵 · 일러스트"], ["웹 서비스·자동화 활용", "서비스 화면을 만들거나 운영 업무를 줄이고 싶어요", "바이브 · AI에이전트 프로젝트"], ["홍보 콘텐츠 제작", "사업을 소개하는 이미지와 영상을 만들고 싶어요", "콘텐츠 바이럴 · 영상편집 · AI영상"], ["진행 중인 사업 상담", "이미 하는 일에 필요한 기술부터 정리하고 싶어요", "현재 업무와 목표를 확인한 뒤 연계 과정 상담"]]};
-const surveyKey='aix_interest_v4_'+(FIXED||'all')+'_'+(route().code||'public');
-const goalIndex=FIXED?0:1;
-const commonQuestions=[
- {t:'이번에 배우려는 이유는 무엇인가요?',o:['취업·이직 준비','현재 업무에 바로 활용','개인 프로젝트·서비스 제작','프리랜서·부업','자격증 준비','진학·포트폴리오','취미·관심 탐색']},
- {t:'현재 경험은 어느 정도인가요?',single:true,o:['처음 시작해요','혼자 조금 사용해 봤어요','관련 수업을 들어 봤어요','실무에서 사용하고 있어요','분야마다 경험이 달라요']},
- {t:'만들고 싶은 것이나 해결하고 싶은 일이 있나요?',text:true},
- {t:'어떤 부분의 도움이 가장 필요한가요?',o:['처음부터 배우는 순서','지금 하는 작업의 문제 해결','도구·프로그램 사용법','실제 프로젝트 완성','작품 피드백·포트폴리오','자격 시험 준비','세부 직무와 진로 비교']},
- {t:'과정을 고르기 전에 확인하고 싶은 점은 무엇인가요?',o:['내 목표를 배울 수 있는지','선수 지식과 시작 수준','실제로 만드는 결과물','수강료·지원 제도','개강일·요일·시간','학습 기간','다른 과정과의 차이']}
+/* ===== v5: 적성검사 받아보기 / 상담 내용 체크하기 / 둘 다 하기 =====
+   - 모든 학과 페이지가 같은 흐름을 씁니다.
+   - 적성검사: 보기를 한 번 누르면 바로 다음 문항 (기존 홀랜드·O*NET 기반 문항 그대로)
+   - 상담 내용 체크: 한 페이지에서 눌러서 체크 (세부 과정 목록은 aix-interest-courses-v4.js)
+   - 둘 다 하기: 적성검사가 끝나면 바로 상담 내용 체크로 이어집니다. */
+const INTEREST_CATALOG = window.AIX_INTEREST_CATALOG || {};
+const V5KEY = 'aix_v5_' + (FIXED || 'all') + '_' + (route().code || 'public');
+/* 상담 내용 체크 문항 (모든 학과 공통) — 문구는 여기서 고치면 됩니다. multi:false 는 하나만 선택 */
+const CHECK_Q = [
+ {k:'reason', t:'배우려는 이유', multi:true,  o:['취업·이직 준비','지금 하는 일에 활용','부업·프리랜서','자격증 준비','포트폴리오·진학','취미·관심']},
+ {k:'level',  t:'지금 경험',     multi:false, o:['처음이에요','혼자 조금 해 봤어요','수업을 들어 봤어요','실무에서 쓰고 있어요']},
+ {k:'time',   t:'다니기 편한 시간', multi:true, o:['평일 낮','평일 저녁','주말','아직 몰라요']},
+ {k:'ask',    t:'상담 때 꼭 듣고 싶은 내용', multi:true, o:['무엇부터 배우면 되는지','실제로 만드는 결과물','수강료·프로모션','개강일·시간표','수업 기간','취업·포트폴리오 준비']}
 ];
-TEST=[...(!FIXED?[{t:'지금 살펴보고 싶은 분야를 골라 주세요.',field:true}]:[]),{t:'어떤 일을 해 보고 싶나요?',goal:true},...commonQuestions];
-tAns=[];tIdx=0;
-try{const saved=JSON.parse(localStorage.getItem(surveyKey)||'null');if(saved&&saved.version===4&&Array.isArray(saved.answers)&&saved.answers.length<=TEST.length){tAns=saved.answers;tIdx=Math.min(saved.index||0,TEST.length);}}catch(e){}
-STEPS[1][1]='관심·목표 설문';STEPS[2][1]='나의 관심 정리';STEPS[4][1]='세부 분야 안내';
-function selectedFields(){
- if(FIXED)return [FIXED];
- const picked=(tAns[0]&&tAns[0].choices||[]).filter(id=>DEPTS.some(d=>d.id===id));
- return picked;
+const EVT_TITLE = '적성검사 · 상담 내용 체크하고 프로모션 적용 받기';
+
+let v5 = {mode:'', check:null, checkDone:false};
+function blankCheck(){ return {fields:FIXED?[FIXED]:[], goals:[], reason:[], level:[], time:[], ask:[], memo:''}; }
+tAns = []; tIdx = 0;
+try {
+  const s = JSON.parse(localStorage.getItem(V5KEY) || 'null');
+  if (s && s.v === 5) {
+    v5.mode = ['test','check','both'].includes(s.mode) ? s.mode : '';
+    v5.check = s.check && typeof s.check === 'object' ? Object.assign(blankCheck(), s.check) : null;
+    v5.checkDone = !!s.checkDone;
+    if (Array.isArray(s.t) && s.t.length <= TEST.length) { tAns = s.t; tIdx = Math.min(+s.i || 0, TEST.length); }
+  }
+} catch(e){}
+if (!v5.check) v5.check = blankCheck();
+if (FIXED) v5.check.fields = [FIXED];
+
+const testDone  = () => tIdx >= TEST.length;
+const needTest  = () => v5.mode === 'test'  || v5.mode === 'both';
+const needCheck = () => v5.mode === 'check' || v5.mode === 'both';
+const anyDone   = () => testDone() || v5.checkDone;
+const allDone   = () => !!v5.mode && (!needTest() || testDone()) && (!needCheck() || v5.checkDone);
+function v5Save(){ try { localStorage.setItem(V5KEY, JSON.stringify({v:5, mode:v5.mode, check:v5.check, checkDone:v5.checkDone, t:tAns, i:tIdx})); } catch(e){} }
+
+STEPS[1][1] = '적성검사·상담 체크';
+STEPS[2][1] = '나의 결과';
+
+function interestPrimary(){
+  if (FIXED) return curRt.dept || DEPTS.find(d => d.id === FIXED);
+  if (testDone()) return testResult()[0].d;
+  const f = (v5.check.fields || [])[0];
+  return DEPTS.find(d => d.id === f) || DEPTS[0];
 }
-function interestOptions(q){
- if(q.field)return DEPTS.map(d=>({id:d.id,label:d.name,desc:d.short}));
- if(q.goal){const fields=selectedFields();return fields.flatMap(id=>(INTEREST_CATALOG[id]||[]).map((x,i)=>({id:id+':'+i,label:x[0],desc:x[1],courses:x[2]})));}
- return (q.o||[]).map((label,i)=>({id:String(i),label}));
+function goalItem(id){ const p = String(id).split(':'), x = (INTEREST_CATALOG[p[0]] || [])[+p[1]]; return x ? {id, field:p[0], label:x[0], desc:x[1], courses:x[2]} : null; }
+function goalLabels(){ return (v5.check.goals || []).map(goalItem).filter(Boolean).map(g => g.label); }
+function deptName(id){ return (DEPTS.find(d => d.id === id) || {}).name || id; }
+function testTitle(){
+  if (!testDone()) return '';
+  if (FIXED) return dScore().list[0].t.n;
+  const t = testResult()[0].d; return EXTRA[t.id].type + ' (' + t.name + ')';
 }
-function answerLabels(i){const q=TEST[i],a=tAns[i];if(!a)return [];const opts=interestOptions(q);return (a.choices||[]).map(id=>id==='unsure'?'아직 모르겠어요 · 함께 알아보고 싶어요':(opts.find(o=>o.id===id)||{}).label).filter(Boolean);}
-function surveyRows(){return TEST.map((q,i)=>{const a=tAns[i];return a?{q:q.t,a:[...answerLabels(i),a.text?'직접 적음: '+a.text:''].filter(Boolean).join(' / ')||'아직 정하지 않았어요',f:a.text?1:0}:null;}).filter(Boolean);}
-function rememberSurvey(){try{localStorage.setItem(surveyKey,JSON.stringify({version:4,index:tIdx,answers:tAns}));}catch(e){}}
-function persistInterest(done=false){
- rememberSurvey();if(!visit)return;
- visit.surveyVersion=4;visit.surveyTotal=TEST.length;visit.tprog=tIdx;visit.ans=surveyRows();visit.free=visit.ans.filter(a=>a.f);
- if(done){visit.result=topId();captureResultView();visit.resultAnswers=JSON.parse(JSON.stringify(visit.ans));}
- saveVisit(done);
+function checkRows(){
+  const c = v5.check, rows = [];
+  if (!FIXED) rows.push(['관심 분야', (c.fields || []).map(deptName)]);
+  rows.push(['관심 있는 세부 과정', goalLabels()]);
+  CHECK_Q.forEach(q => rows.push([q.t, c[q.k] || []]));
+  if (c.memo) rows.push(['남긴 말', [c.memo]]);
+  return rows;
 }
-topId=function(){const goals=answerLabels(goalIndex).filter(x=>!x.startsWith('아직'));return goals.length?goals.join(' · '):'관심 방향 함께 찾기';};
-resultText=function(){return tIdx>=TEST.length?topId():'';};
-function interestPrimary(){return DEPTS.find(d=>d.id===(selectedFields()[0]||FIXED))||DEPTS[0];}
-// Old scoring is not used to route the new self-report answers.
-function interestCards(id,interactive=false){return (INTEREST_CATALOG[id]||[]).map((x,i)=>`<article class="interest-card"><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p><small>연결해서 살펴볼 과정</small><p class="interest-course">${esc(x[2])}</p>${interactive?`<button class="btn ghost sm" data-interest-goal="${id}:${i}" type="button">이 목적을 설문에 담기</button>`:''}</article>`).join('');}
-const priorIntro=SCREENS.intro;
-SCREENS.intro=function(){let html=priorIntro();const d=curRt.dept;const names=(INTEREST_CATALOG[d?d.id:'ai']||[]).slice(0,4).map(x=>x[0]).join(' · ');
- if(!d){html=html.replace('나한테 맞는 분야,<br>3분이면 알 수 있어요','하고 싶은 일이 있어도,<br>아직 몰라도 괜찮아요').replace('홀랜드 흥미유형으로 보는 관심 설문부터 직무 정보, 이달의 학원 프로모션까지. 전화 없이 혼자서 천천히 넘겨 보세요.','관심 있는 분야와 목표를 정리하고 세부 과정을 살펴보세요. 정답이나 적합·부적합 판정은 없어요.');}
- if(d&&d.id==='ai'){html=html.replace(/(<h1[^>]*>)[\s\S]*?<\/h1>/,'$1AI 에이전트부터 콘텐츠까지,<br>내가 필요한 방향으로</h1>').replace(/(<p class="sub"[^>]*>)[\s\S]*?<\/p>/,'$1업무 자동화, AI 에이전트, 바이브코딩, 이미지·영상 활용. 원하는 일을 먼저 고르고 연결되는 과정을 살펴보세요.</p>');}
- return html.replace('<div class="meta"',`<p class="interest-intro">${d?esc(names):'목표가 구체적이면 그대로 적어 주세요. 아직 정하지 않았다면 함께 찾아볼 수 있어요.'}</p><div class="meta"`).replaceAll('관심 설문 시작','관심·목표 정리하기');};
-drawTest=function(){const box=$('#testBox');if(!box)return;if(tIdx>=TEST.length){box.innerHTML='<h2>관심과 목표를 정리했어요</h2><p class="sub">선택한 내용을 확인하고 수정할 수 있어요.</p><button type="button" class="btn" data-go="result">내 관심 정리 보기</button>';return;}
- const q=TEST[tIdx],a=tAns[tIdx]||{choices:[],text:''},selected=a.choices||[];const options=interestOptions(q);
- box.innerHTML=`<div class="tprog"><span>${q.field?'관심 분야':q.goal?'세부 관심 방향':'목표와 현재 상황'}</span><span>${tIdx+1} / ${TEST.length}</span></div><div class="tline"><i style="width:${tIdx/TEST.length*100}%"></i></div><h2 class="tq">${esc(q.t)}</h2><p class="sub interest-help">${q.text?'한 줄만 적어도 좋아요. 아직 없다면 다음으로 넘어가세요.':q.single?'현재 상황에 가까운 것을 골라 주세요.':'여러 개를 골라도 괜찮아요. 보기에 없으면 아래에 직접 적어 주세요.'}</p>${q.goal&&!options.length?'<p class="note2">분야를 아직 정하지 않았어요. 하고 싶은 일만 적거나, 그대로 넘어가도 괜찮아요.</p>':''}
- <div class="interest-options">${options.map(o=>`<button type="button" class="topt${selected.includes(o.id)?' on':''}" data-interest-pick="${esc(o.id)}" aria-pressed="${selected.includes(o.id)}"><span class="ck">${selected.includes(o.id)?'✓':''}</span><span><b>${esc(o.label)}</b>${o.desc?`<small>${esc(o.desc)}</small>`:''}${o.courses?`<small class="interest-course">${esc(o.courses)}</small>`:''}</span></button>`).join('')}${!q.text?`<button type="button" class="topt${selected.includes('unsure')?' on':''}" data-interest-pick="unsure" aria-pressed="${selected.includes('unsure')}"><span class="ck">${selected.includes('unsure')?'✓':''}</span><span>아직 모르겠어요 · 함께 알아보고 싶어요</span></button>`:''}</div>
- <label class="interest-label" for="interestFree">${q.text?'내가 하고 싶은 일':'보기 외에 원하는 내용 (선택)'}</label><textarea id="interestFree" maxlength="1000" rows="3" placeholder="어떤 작업을 하고 싶은지, 지금 어려운 점이나 궁금한 내용을 편하게 적어 주세요.">${esc(a.text||'')}</textarea><div class="tnav"><button type="button" class="btn ghost" data-interest-back${tIdx===0?' disabled':''}>이전 질문</button><button type="button" class="btn" data-interest-next>${tIdx===TEST.length-1?'내 관심 정리 보기':'다음 질문'}</button></div><p class="interest-help">이 설문으로 수강 가능 여부나 적성을 판정하지 않아요. 목표에 맞는 과정과 시작 수준은 상담에서 함께 확인해요.</p>`;
- chrome();};
-function readInterestText(){if(tIdx>=TEST.length)return;const a=tAns[tIdx]||{choices:[],text:''};const input=$('#interestFree');if(input)a.text=input.value.trim();tAns[tIdx]=a;}
-SCREENS.result=function(){if(tIdx<TEST.length)return '<div class="wrapx narrow"><h1>관심과 목표부터 정리해 볼까요?</h1><p class="sub">아직 완료된 설문이 없어요. 정해진 목표가 없어도 괜찮아요.</p><button class="btn" data-go="test">설문 이어 하기</button></div>';
- const goals=answerLabels(goalIndex),fields=selectedFields();return `<div class="wrapx interest-result"><p class="eyebrow">나의 관심·목표 정리</p><h1>원하는 방향을<br>이렇게 골라 주셨어요</h1><p class="sub">직접 선택한 내용을 모은 결과예요. 적합도 점수나 수강 가능 여부를 뜻하지 않아요.</p><section class="interest-highlight"><h2>관심 있는 세부 방향</h2><div class="interest-tags">${(goals.length?goals:['관심 방향 함께 찾기']).map(x=>`<span>${esc(x)}</span>`).join('')}</div>${tAns[goalIndex]&&tAns[goalIndex].text?`<p>${esc(tAns[goalIndex].text)}</p>`:''}</section><div class="interest-grid">${surveyRows().filter((x,i)=>i!==goalIndex).map(x=>`<article class="interest-card"><h3>${esc(x.q)}</h3><p>${esc(x.a)}</p></article>`).join('')}</div><p class="note2">선택하지 않은 분야가 맞지 않는다는 뜻은 아니에요. 목표를 구현하는 방법, 필요한 기초와 실제 수업 범위를 함께 확인할 수 있어요.</p><div class="acts"><button type="button" class="btn" data-go="talk">내 목표로 상담하기</button><button type="button" class="btn ghost" data-interest-edit>답변 수정</button><button type="button" class="btn ghost" data-go="course">세부 과정 살펴보기</button></div></div>`;};
-AFTER.result=function(){};
-const previousDrawCourse=drawCourse;
-drawCourse=function(){previousDrawCourse();const box=$('#courseBox'),d=DEPTS.find(x=>x.id===courseId)||interestPrimary();if(!box)return;const old=box.innerHTML;box.innerHTML=`<p class="eyebrow">${esc(d.name)} · 관심 목적별로 보기</p><h2>같은 분야 안에서도<br>배우려는 목적은 달라요</h2><p class="sub">하고 싶은 일과 연결되는 과정을 먼저 살펴보세요. 모든 과정을 순서대로 수강해야 한다는 뜻은 아니에요.</p><div class="interest-grid">${interestCards(d.id,true)}</div><p class="note2">관심 목적에 따라 필요한 과정을 골라 연결할 수 있어요. 개설 일정·수업 범위·시작 수준은 상담에서 확인해 주세요.</p><details class="basis"><summary>공통 과정 안내 더 보기</summary>${old}</details>`;reveal(box);};
-SCREENS.dict=function(){const fields=FIXED?[FIXED]:selectedFields().length?selectedFields():DEPTS.map(d=>d.id);return `<div class="wrapx"><p class="eyebrow">세부 분야 안내</p><h1>만들고 싶은 것에서<br>배울 방향을 찾아보세요</h1>${fields.map(id=>`<h2 style="margin-top:36px">${esc(DEPTS.find(d=>d.id===id).name)}</h2><div class="interest-grid">${interestCards(id,true)}</div>`).join('')}<p class="note2">과정 연결은 상담을 위한 안내이며 개설 일정이나 수강 가능 여부를 확정하는 정보는 아니에요.</p></div>`;};
-// Capture phase keeps the old single-answer handlers away from the new questions.
-document.addEventListener('click',e=>{
- const pick=e.target.closest('[data-interest-pick]');if(pick){e.preventDefault();e.stopImmediatePropagation();readInterestText();const a=tAns[tIdx],id=pick.dataset.interestPick,q=TEST[tIdx];a.choices=a.choices||[];
- if(id==='unsure')a.choices=a.choices.includes(id)?[]:[id];else if(q.single)a.choices=[id];else{a.choices=a.choices.filter(x=>x!=='unsure');a.choices=a.choices.includes(id)?a.choices.filter(x=>x!==id):[...a.choices,id];}
- if(q.field){tAns[goalIndex]=undefined;}drawTest();rememberSurvey();return;}
- const next=e.target.closest('[data-interest-next]'),back=e.target.closest('[data-interest-back]');if(next||back){e.preventDefault();e.stopImmediatePropagation();readInterestText();if(next){if(!tAns[tIdx].choices.length&&!tAns[tIdx].text)tAns[tIdx].choices=['unsure'];tIdx++;persistInterest(tIdx>=TEST.length);if(tIdx>=TEST.length){courseId=null;go(si('result'));return;}}else tIdx=Math.max(0,tIdx-1);drawTest();const pane=$('#testBox')?.closest('.scr');if(pane)pane.scrollTop=0;rememberSurvey();return;}
- if(e.target.closest('[data-interest-edit],[data-tre]')){e.preventDefault();e.stopImmediatePropagation();tIdx=0;go(si('test'));drawTest();return;}
- const goal=e.target.closest('[data-interest-goal]');if(goal){e.preventDefault();e.stopImmediatePropagation();const id=goal.dataset.interestGoal,field=id.split(':')[0];if(!FIXED){const a=tAns[0]||{choices:[],text:''};a.choices=[...new Set([...(a.choices||[]).filter(x=>x!=='unsure'),field])];tAns[0]=a;}const a=tAns[goalIndex]||{choices:[],text:''};a.choices=[...new Set([...(a.choices||[]).filter(x=>x!=='unsure'),id])];tAns[goalIndex]=a;tIdx=goalIndex;rememberSurvey();go(si('test'));drawTest();return;}
-},true);
-const originalStartVisit=startVisit;
-startVisit=function(rt){originalStartVisit(rt);if(tIdx>=TEST.length)persistInterest(true);};
-// Surface delivery failures instead of implying that the mentor received a result.
-let interestDelivery='idle';
-function paintInterestDelivery(){const el=$('[data-interest-delivery]');if(!el)return;el.textContent=interestDelivery==='saved'?'결과가 저장됐어요.':interestDelivery==='failed'?'결과 전송을 확인하지 못했어요. 연결을 확인하고 다시 저장해 주세요.':'결과를 저장하고 있어요.';const retry=$('[data-interest-retry]');if(retry)retry.hidden=interestDelivery!=='failed';}
-saveVisit=function(immediate=false){clearTimeout(visitTimer);visitTimer=setTimeout(async()=>{if(!visit)return;const data={...visit,last:new Date().toISOString()},hasResult=!!data.resultView;if(hasResult){interestDelivery='saving';paintInterestDelivery();}try{const ok=await initFirebase();if(!ok||!db)throw new Error('storage unavailable');await db.collection('guide_views').doc(data.id).set(data);if(hasResult)interestDelivery='saved';}catch(e){if(hasResult)interestDelivery='failed';}paintInterestDelivery();},immediate?0:800);};
-const interestResultRenderer=SCREENS.result;
-SCREENS.result=function(){const html=interestResultRenderer();return tIdx>=TEST.length?html.replace('<div class="acts">','<p data-interest-delivery role="status" class="interest-help">결과 저장 상태를 확인하고 있어요.</p><button type="button" class="btn ghost sm" data-interest-retry hidden>결과 다시 저장</button><div class="acts">'):html;};
-AFTER.result=paintInterestDelivery;
-document.addEventListener('click',e=>{if(e.target.closest('[data-interest-retry]')){e.preventDefault();saveVisit(true);}});
+function v5Rows(){
+  const rows = [];
+  TEST.forEach((q, i) => {
+    const a = tAns[i]; if (a == null) return;
+    let lab = '';
+    if (q.pick) lab = (Array.isArray(a) ? a : []).map(id => (q.o.find(o => o[0] === id) || [, ''])[1]).join(', ');
+    else if (a && a.free != null) lab = '직접 적음: ' + a.free;
+    else lab = (q.o[a] || [, ''])[1];
+    rows.push({q:'[적성검사] ' + q.t, a:lab});
+  });
+  if (v5.checkDone) checkRows().forEach(r => rows.push({q:'[상담 체크] ' + r[0], a:r[1].join(' / ') || '선택 안 함', f:r[0] === '남긴 말' ? 1 : 0}));
+  return rows;
+}
+function v5ResultText(){
+  const p = [];
+  if (testDone()) p.push('적성: ' + testTitle());
+  if (v5.checkDone) { const g = goalLabels(); p.push('체크: ' + (g.length ? g.slice(0, 3).join(', ') + (g.length > 3 ? ' 외 ' + (g.length - 3) + '개' : '') : '세부 과정 미선택')); }
+  return p.join(' / ');
+}
+resultText = function(){ return v5ResultText(); };
+topId = function(){ return v5ResultText() || ''; };
+
+captureResultView = function(){
+  if (!visit || !anyDone()) return;
+  const html = SCREENS.result()
+    .replace(/(<b[^>]*data-n="(\d+)"[^>]*>)[^<]*<\/b>/g, '$1$2%</b>')
+    .replace(/<p data-interest-delivery[\s\S]*?<\/p>/g, '')
+    .replace(/<button[\s\S]*?<\/button>/g, '')
+    .replace(/<div class="acts"[^>]*>\s*<\/div>/g, '');
+  visit.resultView = {version:2, html, theme:FIXED || 'all', color:curRt.dept ? curRt.dept.color : '#c8553d', savedAt:new Date().toISOString()};
+  visit.resultAnswers = JSON.parse(JSON.stringify(visit.ans || []));
+};
+function persist(done){
+  v5Save();
+  if (!visit) return;
+  visit.surveyVersion = 5;
+  visit.mode = v5.mode;
+  visit.surveyTotal = (needTest() ? TEST.length : 0) + (needCheck() ? 1 : 0) || TEST.length;
+  visit.tprog = (needTest() ? Math.min(tIdx, TEST.length) : 0) + (needCheck() && v5.checkDone ? 1 : 0);
+  visit.ans = v5Rows();
+  visit.free = visit.ans.filter(a => a.f);
+  if (done && anyDone()) { visit.result = v5ResultText(); captureResultView(); }
+  saveVisit(done);
+}
+
+/* ---------- 이벤트 띠 ---------- */
+function evtBar(){
+  if (allDone()) return `<div class="v5-barwrap"><button type="button" class="v5-bar done" data-go="talk"><span class="v5-shine" aria-hidden="true"></span><span class="v5-evt-badge">EVENT</span><b>참여 완료 · 이제 프로모션 적용 상담만 신청하세요</b><span class="v5-click">CLICK</span></button></div>`;
+  return `<div class="v5-barwrap"><button type="button" class="v5-bar" data-v5open><span class="v5-shine" aria-hidden="true"></span><span class="v5-evt-badge">EVENT</span><b>${EVT_TITLE}</b><span class="v5-plus">혜택 추가!</span><span class="v5-click">CLICK</span></button></div>`;
+}
+['course','dict','promo','faq'].forEach(id => { const f = SCREENS[id]; SCREENS[id] = function(){ return evtBar() + f.apply(this, arguments); }; });
+const promoBase = SCREENS.promo;
+SCREENS.promo = function(){ const h = promoBase(); return allDone() ? h : h.replace('<div class="costs">', `<div class="v5-giftwrap">${giftCard('')}</div><div class="costs">`); };
+
+const priorIntro = SCREENS.intro;
+SCREENS.intro = function(){
+  let html = priorIntro(); const d = curRt.dept;
+  if (d && d.id === 'ai') html = html.replace(/(<h1[^>]*>)[\s\S]*?<\/h1>/, '$1AI 에이전트부터 콘텐츠까지,<br>내가 필요한 방향으로</h1>').replace(/(<p class="sub"[^>]*>)[\s\S]*?<\/p>/, '$1업무 자동화, AI 에이전트, 바이브코딩, 이미지·영상 활용까지. 적성검사로 나에게 맞는 방향을 보고, 관심 과정을 체크해 보세요.</p>');
+  if (!d) html = html.replace('홀랜드 흥미유형으로 보는 관심 설문부터', '홀랜드 흥미유형 적성검사와 상담 내용 체크부터');
+  html = html.replace(/<div class="meta"[^>]*>[\s\S]*?<\/div>/, `<div class="meta" data-r><span>적성검사 ${TEST.length}문항</span><span>상담 체크 1페이지</span><span>결과 바로 확인</span></div>`)
+             .replace('관심 설문 시작하기', '적성검사 · 상담 체크 시작');
+  /* 첫 화면: 이벤트 띠 대신 시작 버튼 아래에 자연스러운 안내 한 줄 */
+  const note = allDone()
+    ? `<button type="button" class="v5-soft" data-go="talk" data-r><span class="v5-softic" aria-hidden="true">${GIFT_ICON}</span><span>참여해 주셔서 고마워요. 상담 때 체크하신 내용과 함께 <b>이달 학원 프로모션 적용 방법</b>도 안내해 드릴게요.<em>상담 신청하기</em></span></button>`
+    : `<button type="button" class="v5-soft" data-go="promo" data-r><span class="v5-softic" aria-hidden="true">${GIFT_ICON}</span><span>적성검사나 상담 내용 체크를 해 두시면, 상담 때 <b>이달 학원 프로모션 적용 방법</b>도 함께 안내해 드려요.<em>어떤 프로모션인지 보기</em></span></button>`;
+  html = html.replace('과정 먼저 보기</button></div>', '과정 먼저 보기</button></div>' + note);
+  return html;
+};
+const priorChrome = chrome;
+chrome = function(){
+  priorChrome();
+  const id = STEPS[step] && STEPS[step][0], l = $('#nextLbl'); if (!l) return;
+  if (id === 'intro') l.textContent = '적성검사 · 상담 체크 시작';
+  else if (id === 'test') l.textContent = allDone() ? '다음 · 나의 결과' : '과정 먼저 살펴보기';
+};
+
+/* ---------- 적성검사·상담 체크 화면 ---------- */
+/* B안: 흔들리는 선물 상자 카드 */
+const GIFT_ICON = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="1.5"/><path d="M12 8v13M3 12h18"/><path d="M12 8c-1.5-3-5-3.5-5-1s3 1 5 1zM12 8c1.5-3 5-3.5 5-1s-3 1-5 1z"/></svg>';
+function giftCard(mode){
+  return `<button type="button" class="v5-gift" ${mode ? `data-v5mode="${mode}"` : 'data-v5open'} data-r><span class="v5-giftbox">${GIFT_ICON}</span><span class="v5-gifttx"><small>CLICK하면 혜택 추가!</small><b>3분 적성검사 + 상담 내용 체크하고<br>이달 프로모션 받기</b></span><span class="v5-giftbtn"><i aria-hidden="true"></i>지금 참여하기</span></button>`;
+}
+function chooserHTML(){
+  const mk = (m, n, title, sub, rec) => {
+    const done = m === 'test' ? testDone() : m === 'check' ? v5.checkDone : (testDone() && v5.checkDone);
+    return `<button type="button" class="v5-mode${rec ? ' rec' : ''}" data-v5mode="${m}" data-r><em>${n}</em><b>${title}</b><span>${sub}</span>${done ? '<i class="ok">완료</i>' : rec ? '<i>추천</i>' : ''}</button>`;
+  };
+  return `${giftCard('both')}
+    <h2 class="tq" data-r>어떤 것부터 해 볼까요?</h2>
+    <div class="v5-modes">
+      ${mk('test', 1, '적성검사 받아보기', `${TEST.length}문항 · 약 2분 · 보기를 누르면 바로 다음으로 넘어가요`)}
+      ${mk('check', 2, '상담 내용 체크하기', '한 페이지 · 약 1분 · 관심 과정과 궁금한 점을 눌러서 체크')}
+      ${mk('both', 3, '둘 다 하기', '적성검사가 끝나면 상담 내용 체크로 바로 이어져요 · 약 3분', true)}
+    </div>
+    <p class="v5-help" data-r>정답이나 합격·불합격은 없어요. 결과는 상담 때 참고 자료로만 써요.</p>`;
+}
+function stepsLine(cur){
+  if (v5.mode !== 'both') return '';
+  return `<div class="v5-flow" data-r><span class="${cur === 1 ? 'on' : testDone() ? 'ok' : ''}">1 적성검사</span><i></i><span class="${cur === 2 ? 'on' : v5.checkDone ? 'ok' : ''}">2 상담 내용 체크</span></div>`;
+}
+function questionHTML(){
+  const q = TEST[tIdx], cur = tAns[tIdx];
+  const title = q.pick ? '가장 만들어 보고 싶은 것 하나를 골라 주세요' : q.t;
+  const opts = q.o.map((o, i) => {
+    const on = q.pick ? (Array.isArray(cur) && cur[0] === o[0]) : cur === i;
+    return `<button type="button" class="topt${on ? ' on' : ''}" data-v5t="${i}" data-r><span class="ck"></span><span class="ot">${esc(o[1])}</span></button>`;
+  }).join('');
+  return `${stepsLine(1)}
+    <div class="tprog" data-r><span>적성검사</span><span>${tIdx + 1} <em>/ ${TEST.length}</em></span></div>
+    <div class="tline" data-r><i style="width:${tIdx / TEST.length * 100}%"></i></div>
+    <h2 class="tq" data-r>${esc(title)}</h2>
+    <div class="topts ch">${opts}</div>
+    <div class="tnav" data-r>${tIdx > 0 ? '<button type="button" class="btn ghost sm" data-v5back>이전 문항</button>' : '<button type="button" class="btn ghost sm" data-v5home>처음 선택으로</button>'}<span class="hint">보기를 누르면 바로 다음 문항으로 넘어가요</span></div>`;
+}
+function goalsHTML(){
+  const c = v5.check, fs = c.fields || [];
+  if (!fs.length) return '<p class="v5-help">위에서 관심 분야를 먼저 골라 주세요. 그 분야의 세부 과정이 여기에 나와요.</p>';
+  return fs.map(f => `${FIXED ? '' : `<p class="v5-sub">${esc(deptName(f))}</p>`}<div class="v5-goals">${(INTEREST_CATALOG[f] || []).map((x, i) => {
+    const id = f + ':' + i, on = c.goals.includes(id);
+    return `<button type="button" class="v5-goal${on ? ' on' : ''}" data-v5c="goals" data-v="${id}" aria-pressed="${on}"><span class="ck"></span><span><b>${esc(x[0])}</b><small>${esc(x[1])}</small><small class="cs">${esc(x[2])}</small></span></button>`;
+  }).join('')}</div>`).join('');
+}
+function checkHTML(){
+  const c = v5.check; let n = 0;
+  const chips = (k, list, multi) => `<div class="v5-chips">${list.map(o => { const v = typeof o === 'string' ? o : o[0], lab = typeof o === 'string' ? o : o[1], on = (c[k] || []).includes(v); return `<button type="button" class="v5-chip${on ? ' on' : ''}" data-v5c="${k}" data-v="${esc(v)}"${multi ? '' : ' data-one'} aria-pressed="${on}">${esc(lab)}</button>`; }).join('')}</div>`;
+  return `${stepsLine(2)}
+    ${v5.mode === 'both' && testDone() ? '<p class="v5-okline" data-r>적성검사를 마쳤어요. 이제 상담 내용만 체크하면 끝나요.</p>' : ''}
+    <div class="tprog" data-r><span>상담 내용 체크</span><span>한 페이지로 끝나요</span></div>
+    <h2 class="tq" data-r>상담 때 이야기할 내용을<br>눌러서 체크해 주세요</h2>
+    <p class="v5-help" data-r>해당하는 것만 누르면 돼요. 여러 개 골라도 되고, 모르는 건 건너뛰어도 괜찮아요.</p>
+    ${FIXED ? '' : `<div class="v5-q" data-r><h3>${++n}. 관심 분야 <small>여러 개 선택 가능</small></h3>${chips('fields', DEPTS.map(d => [d.id, d.name]), true)}</div>`}
+    <div class="v5-q" data-r><h3>${++n}. 관심 있는 세부 과정 <small>여러 개 선택 가능</small></h3><div id="v5goals">${goalsHTML()}</div></div>
+    ${CHECK_Q.map(q => `<div class="v5-q" data-r><h3>${++n}. ${esc(q.t)} <small>${q.multi ? '여러 개 선택 가능' : '하나만 선택'}</small></h3>${chips(q.k, q.o, q.multi)}</div>`).join('')}
+    <div class="v5-q" data-r><h3>${++n}. 더 하고 싶은 말 <small>선택</small></h3><textarea id="v5memo" maxlength="300" rows="2" placeholder="예) 회사 일에 AI 에이전트를 써 보고 싶어요">${esc(c.memo || '')}</textarea></div>
+    <div class="v5-endnav" data-r><button type="button" class="btn ghost sm" data-v5home>처음 선택으로</button><button type="button" class="btn" data-v5checkdone>체크 완료하고 결과 보기</button></div>`;
+}
+drawTest = function(){
+  const box = $('#testBox'); if (!box) return;
+  let html;
+  if (!v5.mode) html = chooserHTML();
+  else if (needTest() && !testDone()) html = questionHTML();
+  else if (needCheck() && !v5.checkDone) html = checkHTML();
+  else html = `<div class="center"><p class="eyebrow" data-r>${EVT_TITLE}</p><h2 data-r>참여를 마쳤어요</h2><p class="sub" data-r>결과를 확인하고 프로모션 적용 상담을 신청해 보세요.</p><div class="acts" data-r style="justify-content:center"><button type="button" class="btn" data-go="result">결과 보기</button><button type="button" class="btn ghost" data-v5home>처음 선택으로</button></div></div>`;
+  box.classList.toggle('v5-wide', !!v5.mode && needCheck() && !v5.checkDone && (!needTest() || testDone()));
+  box.innerHTML = html;
+  reveal(box); chrome();
+};
+function toTop(){ const p = $('#testBox') && $('#testBox').closest('.scr'); if (p) p.scrollTop = 0; try { window.scrollTo(0, 0); } catch(e){} }
+function finishAll(){ persist(true); track('적성·체크 완료'); courseId = null; go(si('result')); }
+function readMemo(){ const m = $('#v5memo'); if (m) v5.check.memo = m.value.trim().slice(0, 300); }
+
+/* ---------- 결과 화면 ---------- */
+const baseResult = SCREENS.result;
+function statusHTML(){
+  const t = testDone(), c = v5.checkDone;
+  return `<div class="wrapx v5-blk v5-status"><div class="v5-statusbox" data-r>
+    <div><span class="v5-evt-badge">EVENT</span><b>${t && c ? '참여 완료! 프로모션 적용 상담을 신청하세요' : '참여 완료! 하나만 더 하면 상담이 더 정확해져요'}</b>
+      <div class="v5-ticks"><span class="${t ? 'ok' : ''}">적성검사 ${t ? '완료' : '안 함'}</span><span class="${c ? 'ok' : ''}">상담 내용 체크 ${c ? '완료' : '안 함'}</span></div>
+      <p data-interest-delivery role="status" class="v5-save">결과 저장 상태를 확인하고 있어요.</p><button type="button" class="btn ghost sm" data-interest-retry hidden>결과 다시 저장</button></div>
+    <div class="v5-statusacts">${t ? '' : '<button type="button" class="btn ghost sm" data-v5add="test">적성검사도 하기</button>'}${c ? '' : '<button type="button" class="btn ghost sm" data-v5add="check">상담 내용도 체크하기</button>'}<button type="button" class="btn sm" data-go="talk">프로모션 적용 받기</button></div>
+  </div></div>`;
+}
+function summaryHTML(){
+  const c = v5.check;
+  const goals = (c.goals || []).map(goalItem).filter(Boolean);
+  const rows = checkRows().filter(r => r[0] !== '관심 있는 세부 과정');
+  return `<div class="wrapx v5-blk v5-sum">
+    <p class="eyebrow" data-r>상담 내용 체크</p>
+    <h2 data-r>상담 때 이 내용부터<br>이야기할게요</h2>
+    <div class="v5-rows" data-r>
+      <div class="v5-row"><span class="k">관심 있는 세부 과정</span><div class="v5-glist">${goals.length ? goals.map(g => `<div><b>${esc(g.label)}</b><small>${esc(g.courses)}</small></div>`).join('') : '<span class="v5-none">아직 고르지 않았어요 · 상담에서 함께 찾아봐요</span>'}</div></div>
+      ${rows.map(r => `<div class="v5-row"><span class="k">${esc(r[0])}</span><div class="v5-tags">${r[1].length ? r[1].map(x => `<span>${esc(x)}</span>`).join('') : '<span class="v5-none">선택 안 함</span>'}</div></div>`).join('')}
+    </div>
+    <div class="acts" data-r><button type="button" class="btn" data-go="talk">이 내용으로 상담 받기</button><button type="button" class="btn ghost" data-v5edit>체크 수정</button></div>
+  </div>`;
+}
+SCREENS.result = function(){
+  if (!anyDone()) return `${evtBar()}<div class="wrapx narrow center"><p class="eyebrow" data-r>나의 결과</p><h2 data-r>아직 참여 전이에요</h2><p class="sub" data-r>적성검사나 상담 내용 체크 중 하나만 해도 결과를 볼 수 있어요.</p><div class="acts" data-r style="justify-content:center"><button type="button" class="btn" data-v5open>적성검사 · 상담 체크 시작</button><button type="button" class="btn ghost" data-go="course">과정 먼저 보기</button></div></div>`;
+  return statusHTML() + (testDone() ? baseResult() : '') + (v5.checkDone ? summaryHTML() : '');
+};
+
+/* ---------- 과정 화면: 세부 과정 카드 + 체크에 담기 ---------- */
+const previousDrawCourse = drawCourse;
+drawCourse = function(){
+  previousDrawCourse();
+  const box = $('#courseBox'), d = DEPTS.find(x => x.id === courseId) || interestPrimary(); if (!box) return;
+  const old = box.innerHTML;
+  box.innerHTML = `<p class="eyebrow">${esc(d.name)} · 세부 과정</p><h2>같은 분야 안에서도<br>배우려는 목적은 달라요</h2><p class="sub">관심 가는 과정은 '상담 체크에 담기'를 눌러 두세요. 상담 때 그 내용부터 이야기해요.</p>
+    <div class="interest-grid">${(INTEREST_CATALOG[d.id] || []).map((x, i) => { const id = d.id + ':' + i, on = v5.check.goals.includes(id); return `<article class="interest-card"><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p><small>연결 과정</small><p class="interest-course">${esc(x[2])}</p><button class="btn ghost sm" data-v5goal="${id}" type="button"${on ? ' disabled' : ''}>${on ? '담았어요' : '상담 체크에 담기'}</button></article>`; }).join('')}</div>
+    <p class="note2">모든 과정을 순서대로 들어야 한다는 뜻은 아니에요. 개설 일정·수업 범위·시작 수준은 상담에서 확인해 주세요.</p>
+    <details class="basis"><summary>${esc(d.name)} 공통 안내 더 보기</summary>${old}</details>`;
+  reveal(box);
+};
+
+/* ---------- 클릭 처리 (기존 설문 처리보다 먼저) ---------- */
+document.addEventListener('click', e => {
+  const T = e.target, stop = () => { e.preventDefault(); e.stopImmediatePropagation(); };
+  const open = T.closest('[data-v5open]');
+  if (open) { stop(); if (allDone()) go(si('result')); else { if (STEPS[step][0] === 'test') drawTest(); else go(si('test')); } return; }
+  const md = T.closest('[data-v5mode]');
+  if (md) { stop(); v5.mode = md.dataset.v5mode; if (needCheck() && FIXED) v5.check.fields = [FIXED]; persist(false); drawTest(); toTop(); return; }
+  if (T.closest('[data-v5home]')) { stop(); readMemo(); v5.mode = ''; v5Save(); drawTest(); toTop(); return; }
+  const tb = T.closest('[data-v5t]');
+  if (tb) {
+    stop(); if (tb.dataset.lock) return;
+    const q = TEST[tIdx], i = +tb.dataset.v5t; if (!q) return;
+    tAns[tIdx] = q.pick ? [q.o[i][0]] : i;
+    tb.parentElement.querySelectorAll('.topt').forEach(b => { b.classList.toggle('on', b === tb); b.dataset.lock = 1; });
+    setTimeout(() => {
+      tIdx++;
+      if (testDone()) {
+        if (!FIXED && !v5.check.fields.length) v5.check.fields = [testResult()[0].d.id];
+        if (needCheck() && !v5.checkDone) { persist(true); drawTest(); toTop(); }
+        else finishAll();
+      } else { persist(false); drawTest(); }
+    }, 180);
+    return;
+  }
+  if (T.closest('[data-v5back]')) { stop(); tIdx = Math.max(0, tIdx - 1); v5Save(); drawTest(); return; }
+  const ch = T.closest('[data-v5c]');
+  if (ch) {
+    stop(); const k = ch.dataset.v5c, v = ch.dataset.v, c = v5.check; let arr = (c[k] || []).slice();
+    if (ch.hasAttribute('data-one')) arr = arr.includes(v) ? [] : [v];
+    else arr = arr.includes(v) ? arr.filter(x => x !== v) : arr.concat(v);
+    c[k] = arr;
+    if (k === 'fields') { c.goals = c.goals.filter(g => arr.includes(g.split(':')[0])); const g = $('#v5goals'); if (g) g.innerHTML = goalsHTML(); }
+    if (ch.hasAttribute('data-one')) ch.parentElement.querySelectorAll('[data-v5c]').forEach(b => { const on = arr.includes(b.dataset.v); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    else { const on = arr.includes(v); ch.classList.toggle('on', on); ch.setAttribute('aria-pressed', on); }
+    readMemo(); v5Save(); return;
+  }
+  if (T.closest('[data-v5checkdone]')) { stop(); readMemo(); v5.checkDone = true; if (needTest() && !testDone()) { persist(false); drawTest(); toTop(); return; } finishAll(); return; }
+  const add = T.closest('[data-v5add]');
+  if (add) { stop(); v5.mode = 'both'; if (add.dataset.v5add === 'test') { tAns = []; tIdx = 0; } persist(false); go(si('test')); drawTest(); return; }
+  if (T.closest('[data-v5edit]')) { stop(); v5.checkDone = false; if (!needCheck()) v5.mode = testDone() ? 'both' : 'check'; v5Save(); go(si('test')); drawTest(); return; }
+  if (T.closest('[data-tre]')) { stop(); tAns = []; tIdx = 0; if (!needTest()) v5.mode = v5.checkDone ? 'both' : 'test'; v5Save(); go(si('test')); drawTest(); return; }
+  const gl = T.closest('[data-v5goal]');
+  if (gl) { stop(); const id = gl.dataset.v5goal, f = id.split(':')[0], c = v5.check;
+    if (!c.fields.includes(f)) c.fields = c.fields.concat(f);
+    if (!c.goals.includes(id)) c.goals = c.goals.concat(id);
+    if (!v5.mode) v5.mode = 'check'; else if (v5.mode === 'test') v5.mode = 'both';
+    v5.checkDone = false; persist(false);
+    gl.disabled = true; gl.textContent = '담았어요'; return; }
+}, true);
+document.addEventListener('input', e => { if (e.target && e.target.id === 'v5memo') { v5.check.memo = e.target.value.slice(0, 300); v5Save(); } });
+
+const originalStartVisit = startVisit;
+startVisit = function(rt){ originalStartVisit(rt); if (anyDone()) persist(true); };
+
+/* 저장 상태 표시: 저장이 안 되면 학생에게 알리고 다시 저장 버튼을 보여 줍니다. */
+let interestDelivery = 'idle';
+function paintInterestDelivery(){
+  const el = $('[data-interest-delivery]'); if (!el) return;
+  el.textContent = interestDelivery === 'saved' ? '결과가 저장됐어요.' : interestDelivery === 'failed' ? '결과 전송을 확인하지 못했어요. 연결을 확인하고 다시 저장해 주세요.' : '결과를 저장하고 있어요.';
+  const retry = $('[data-interest-retry]'); if (retry) retry.hidden = interestDelivery !== 'failed';
+}
+saveVisit = function(immediate = false){
+  clearTimeout(visitTimer);
+  visitTimer = setTimeout(async () => {
+    if (!visit) return;
+    const data = {...visit, last:new Date().toISOString()}, hasResult = !!data.resultView;
+    if (hasResult) { interestDelivery = 'saving'; paintInterestDelivery(); }
+    try { const ok = await initFirebase(); if (!ok || !db) throw new Error('storage unavailable'); await db.collection('guide_views').doc(data.id).set(data); if (hasResult) interestDelivery = 'saved'; }
+    catch(e){ if (hasResult) interestDelivery = 'failed'; }
+    paintInterestDelivery();
+  }, immediate ? 0 : 800);
+};
+AFTER.result = function(){ if (testDone()) animFits(); paintInterestDelivery(); };
+document.addEventListener('click', e => { if (e.target.closest('[data-interest-retry]')) { e.preventDefault(); persist(true); } });
+PROMO.items.forEach(x => { ['k','v','p'].forEach(k => { if (typeof x[k] === 'string') x[k] = x[k].replace(/관심 설문/g, '적성검사·상담 체크'); }); });
+
 
 render();
 loadContent();

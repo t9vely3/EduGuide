@@ -346,7 +346,7 @@ const TPL = [
  ["\"고민해볼게요\" 이후", n=>`${n?n+"님, ":"안녕하세요, "+C.brand+"입니다.\n"}고민하실 때 참고가 되도록 적성검사와 직무 정보를 정리해 드려요.\n다른 곳과 비교해 보셔도 좋고, 결과 해설 상담만 받으셔도 등록 부담은 전혀 없어요.\n\n통화 편하신 시간대를 알려 주시면 그 시간에 02로 시작하는 학원 번호로 연락드릴게요.`]
 ];
 const HANDLE = ["미연락","연락함","상담 예정","등록","보류"];
-const ST = {want:["상담 시간 고름",4],done:["설문 완료",3],open:["열어 봄",2],none:["아직 안 열어 봄",1]};
+const ST = {want:["상담 시간 고름",4],done:["검사·체크 완료",3],open:["열어 봄",2],none:["아직 안 열어 봄",1]};
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]));
@@ -633,7 +633,7 @@ function localWarn(){
   return S.mode==="local" ? `<div class="warn"><b>아직 기록 저장 공간(Firebase)이 연결되지 않았어요.</b> 지금은 이 컴퓨터 브라우저에만 발급 목록이 남고, 학생이 링크를 열었는지는 보이지 않아요. 같은 폴더의 <b>aix-config.js</b>에 Firebase 설정을 넣으면 모든 직원이 같은 목록을 보고, 열람·검사·상담 희망이 실시간으로 표시돼요.</div>` : "";
 }
 function statsHTML(c){
-  return `<div class="stats">${[["all","발급한 링크",c.all],["want","상담 시간 고름",c.want],["done","설문 완료",c.done],["open","열어만 봄",c.open],["none","아직 안 열어 봄",c.none]].map(x=>`<button type="button" class="stat${S.filter===x[0]?" on":""}${x[0]==="want"?" hotb":""}" data-filter="${x[0]}"><b>${x[2]}</b><span>${x[1]}</span></button>`).join("")}</div>`;
+  return `<div class="stats">${[["all","발급한 링크",c.all],["want","상담 시간 고름",c.want],["done","검사·체크 완료",c.done],["open","열어만 봄",c.open],["none","아직 안 열어 봄",c.none]].map(x=>`<button type="button" class="stat${S.filter===x[0]?" on":""}${x[0]==="want"?" hotb":""}" data-filter="${x[0]}"><b>${x[2]}</b><span>${x[1]}</span></button>`).join("")}</div>`;
 }
 function issueHero(fixedDept){
   const qd = fixedDept || S.qdept || "all", d=DEPTS.find(x=>x.id===qd)||DEPTS[0];
@@ -651,9 +651,9 @@ function todoHTML(rs){
   if(!todo.length) return `<section class="todo empty2"><b>지금 바로 연락할 학생이 없어요.</b><span>학생이 상담 시간을 고르거나 검사를 마치면 여기에 먼저 떠요.</span></section>`;
   return `<section class="todo"><h2>지금 연락할 학생 <span class="cntb">${todo.length}</span></h2>
     <div class="tlist">${todo.slice(0,8).map(r=>`<div class="titem st-${r.st}"><div class="tn"><b>${esc(r.l.name||"(이름 없음)")}</b><span>${esc(DN(r.l.dept))}${r.l.memo?" · "+esc(r.l.memo):""}</span></div>
-      <div class="tw">${r.want?`<em>상담 희망 ${esc(r.want)}</em>`:`<em class="d">설문 완료</em>`}<span>${esc(resultName(r.result))}</span></div>
+      <div class="tw">${r.want?`<em>상담 희망 ${esc(r.want)}</em>`:`<em class="d">검사·체크 완료</em>`}<span>${esc(resultName(r.result))}</span></div>
       <button class="btn sm" data-done="${r.l.code}">연락함</button></div>`).join("")}</div>
-    ${todo.length>8?`<p class="muted" style="margin:10px 0 0">외 ${todo.length-8}명은 아래 목록에서 '상담 시간 고름'·'설문 완료'를 눌러 보세요.</p>`:""}</section>`;
+    ${todo.length>8?`<p class="muted" style="margin:10px 0 0">외 ${todo.length-8}명은 아래 목록에서 '상담 시간 고름'·'검사·체크 완료'를 눌러 보세요.</p>`:""}</section>`;
 }
 function home(all){
   const c=counts(all);
@@ -711,7 +711,7 @@ function listHTML(rs,showDept){
 }
 function rowHTML(r,showDept){
   const l=r.l, open=S.open===l.code;
-  const prog = r.result ? "설문 완료" : r.tprog ? `설문 ${r.tprog}/${r.surveyTotal}` : r.depth>=0 ? STEPS[r.depth] : "-";
+  const prog = r.result ? "검사·체크 완료" : r.tprog ? `진행 ${r.tprog}/${r.surveyTotal}` : r.depth>=0 ? STEPS[r.depth] : "-";
   return `<div class="lrow st-${r.st}${open?" open":""}">
     <div class="lmain" data-row="${l.code}">
       <div class="nm"><b>${esc(l.name||"(이름 없음)")}</b>${l.memo?`<span>${esc(l.memo)}</span>`:""}${l.note?`<em>${esc(l.note)}</em>`:""}</div>
@@ -730,8 +730,8 @@ function rowHTML(r,showDept){
         <b>학생 결과 화면</b>
         ${r.resultView?`<button type="button" class="btn" style="margin-left:12px" data-result-view="${esc(l.code)}">결과 화면 보기</button><span class="muted" style="margin-left:12px">${ft(r.resultView.savedAt)} 저장</span>`:`<p class="muted">${r.result?'이전 기록에는 결과 화면이 저장되지 않았어요. 아래 답변과 결과 이름은 확인할 수 있어요. 업데이트 후 검사를 완료하면 결과 화면도 저장됩니다.':'아직 완료된 검사 결과가 없어요.'}</p>`}
       </div>
-      <div><h2 style="font-size:15px;margin:12px 0 0">설문 답변 ${r.ans.length?`<small>${r.ans.length}개</small>`:""}</h2>
-        ${r.ans.length?`<ul class="ans">${r.ans.map(a=>`<li class="${a.f?"fr":""}"><span>${esc(a.q)}</span><b>${esc(a.a)}</b></li>`).join("")}</ul>`:`<p class="muted">아직 설문 답변이 없어요.</p>`}</div>
+      <div><h2 style="font-size:15px;margin:12px 0 0">답변 ${r.ans.length?`<small>${r.ans.length}개</small>`:""}</h2>
+        ${r.ans.length?`<ul class="ans">${r.ans.map(a=>`<li class="${a.f?"fr":""}"><span>${esc(a.q)}</span><b>${esc(a.a)}</b></li>`).join("")}</ul>`:`<p class="muted">아직 답변이 없어요.</p>`}</div>
       <div><h2 style="font-size:15px;margin:12px 0 0">기록</h2>
         <ul class="tl"><li><b>보낸 때</b>${ft(l.at)} · ${esc(l.tpl||"")}</li><li><b>처음 열람</b>${ft(r.first)||"-"}</li><li><b>마지막 열람</b>${ft(r.last)||"-"}</li><li><b>어디까지</b>${r.depth>=0?STEPS[r.depth]:"-"}</li><li><b>상담 희망</b>${esc(r.want)||"-"}</li><li><b>담당</b>${esc(l.mgr||"-")}</li></ul>
         <div class="r3"><div class="f"><label>이름</label><input data-ename="${l.code}" value="${esc(l.name||"")}" placeholder="학생 이름"></div><div class="f"><label>연락처 뒷자리</label><input data-ememo="${l.code}" value="${esc(l.memo||"")}" placeholder="7788"></div></div>
@@ -793,10 +793,10 @@ function openResultView(code){
   if(!snap||snap.version!==1||typeof snap.html!=="string")return;
   const dialog=document.createElement('dialog');
   dialog.style.cssText='width:min(1200px,96vw);max-width:96vw;padding:20px;border:1px solid #c4cbc2;border-radius:16px;background:#fff;color:#25332e';
-  const title=document.createElement('h2');title.textContent=(r.l.name||'학생')+' · 설문 결과';
+  const title=document.createElement('h2');title.textContent=(r.l.name||'학생')+' · 적성검사·상담 체크 결과';
   const note=document.createElement('p');note.textContent='학생에게 표시된 결과 · '+ft(snap.savedAt)+' 저장';
   const close=document.createElement('button');close.type='button';close.className='btn';close.textContent='닫기';close.style.float='right';close.onclick=()=>dialog.close();
-  const frame=document.createElement('iframe');frame.title='학생이 본 설문 결과 화면';frame.setAttribute('sandbox','');frame.referrerPolicy='no-referrer';frame.style.cssText='display:block;width:100%;height:72vh;border:1px solid #e0e4dd;border-radius:10px;margin-top:16px;background:#f7f7f2';
+  const frame=document.createElement('iframe');frame.title='학생이 본 결과 화면';frame.setAttribute('sandbox','');frame.referrerPolicy='no-referrer';frame.style.cssText='display:block;width:100%;height:72vh;border:1px solid #e0e4dd;border-radius:10px;margin-top:16px;background:#f7f7f2';
   // Inert parsing plus a no-script, no-network sandbox for stored content.
   const template=document.createElement('template');template.innerHTML=snap.html;
   const allowed=new Set('DIV SECTION ARTICLE BR P H1 H2 H3 SPAN B I EM STRONG SMALL DETAILS SUMMARY UL LI A SVG DEFS RADIALGRADIENT STOP POLYGON LINE CIRCLE TEXT'.split(' '));
